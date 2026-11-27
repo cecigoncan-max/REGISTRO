@@ -346,23 +346,69 @@ details.receta:nth-of-type(3n+3){border-left-color:#f2b630}
 .etiqueta:nth-of-type(2){background:#d6f3f0;color:#064e4e}
 footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progreso>div{transition:none}}
-/* ---------- Foto de perfil opcional ---------- */
-.perfil-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--borde);border-top:5px solid var(--azul);border-radius:var(--radio);padding:16px 18px;margin:16px 0}
-.perfil-avatar{width:68px;height:68px;border-radius:50%;overflow:hidden;flex:none;background:var(--azul-cl);border:3px solid var(--azul);display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:700;color:var(--azul-osc)}
-.perfil-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.perfil-info{flex:1 1 220px}
-.perfil-info strong{display:block;color:var(--azul-osc);font-size:1.05rem}
-.perfil-info small{display:block;color:var(--gris);font-size:.88rem;line-height:1.4}
-.perfil-acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.consulta-cab{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.consulta-cab .perfil-avatar{width:64px;height:64px;font-size:1.5rem}
-@media print{.consulta-cab .perfil-avatar{border-color:#0b7a7a;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-/* ---------- Navegación en celular ---------- */
-@media(max-width:819px){
-  .top .wrap{flex-wrap:wrap;gap:10px 14px}
-  .top nav{display:flex;flex:1 0 100%;flex-wrap:wrap;margin-left:0;gap:6px;padding-top:10px;border-top:1px solid var(--borde)}
-  .top nav a{display:inline-flex;align-items:center;min-height:38px;padding:6px 11px;border-radius:999px;background:var(--azul-cl);color:var(--azul-osc);font-size:.88rem;line-height:1.2}
-}
+/* ===== Nuevas funciones ===== */
+#tab-mes{border-color:#b0235a;color:#8a1a46}
+#tab-mes[aria-selected="true"]{background:#b0235a;color:#fff}
+#p-mes{border-top-color:#b0235a}
+select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);border-radius:10px;background:#fff;color:var(--texto);min-height:44px}
+.meta-card{background:linear-gradient(135deg,#fff6d6,#ffe9e3);border:2px solid #f2b630;border-radius:var(--radio);padding:16px 18px;margin:16px 0}
+.meta-card h3{margin:0 0 8px}
+.meta-txt{font-size:1.2rem;font-weight:800;color:#064e4e;margin:4px 0 10px}
+.racha{display:inline-block;background:#fff;border:2px solid #d0472f;color:#a23420;border-radius:999px;padding:4px 14px;font-weight:800}
+.dias7{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.dias7 span{width:40px;height:40px;border-radius:50%;border:2px solid #cfe3e0;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#52626f}
+.dias7 span.ok{background:#0b7a7a;border-color:#0b7a7a;color:#fff}
+.dias7 span.hoy{outline:3px solid #f2b630;outline-offset:1px}
+.meta-card .btn[aria-pressed="true"]{background:#0b7a7a}
+.armar-grid{display:grid;gap:22px;align-items:start}
+@media(min-width:800px){.armar-grid{grid-template-columns:1fr 1fr}}
+.ar-g{margin-bottom:12px}
+.ar-g h4{margin:0 0 6px;font-size:1rem}
+.ar-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ar-chip{border:2px solid var(--c,#999);background:#fff;color:#222;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.ar-chip[aria-pressed="true"]{background:var(--c);color:var(--t,#fff)}
+.ar-chip:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.ar-aparte{text-align:center;margin-top:12px;font-size:1.6rem;min-height:2rem}
+.manos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mano{background:#fff;border:1px solid var(--borde);border-top:6px solid var(--c);border-radius:var(--radio);padding:16px;text-align:center}
+.mano .g{font-size:2.6rem}
+.mn-grid{display:grid;gap:10px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.mn-dia{background:#fff;border:1px solid var(--borde);border-top:5px solid #14a3a0;border-radius:12px;padding:12px}
+.mn-dia strong{display:block;margin-bottom:6px;color:#064e4e}
+.mn-dia label{font-size:.85rem;font-weight:600;display:block;margin:6px 0 2px}
+.rut{background:#fff;border:2px solid #cfe3e0;border-radius:var(--radio);padding:18px;text-align:center}
+.rut-paso{font-size:1.3rem;font-weight:800;color:#064e4e;min-height:2.6em}
+.rut-t{font-size:3rem;font-weight:800;color:#d0472f;font-variant-numeric:tabular-nums}
+.rut ol{text-align:left;max-width:460px;margin:14px auto 0;padding-left:26px}
+.rut li{padding:3px 0}
+.rut li.on{font-weight:800;color:#d0472f}
+.rut li.hecho{color:#52626f;text-decoration:line-through}
+.mes-barra{margin-bottom:6px}
+#mes-texto{min-height:260px;font-size:.95rem}
+.mes-envio .btn{text-decoration:none}
+.plato2[hidden],.bandeja[hidden]{display:none!important}
+.bandeja{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:0 auto}
+.bandeja>div{border:3px solid var(--c);border-radius:16px;padding:10px;min-height:96px;text-align:center;background:#fff}
+.bandeja small{display:block;font-weight:700;color:#064e4e;margin-bottom:4px}
+.bandeja span{font-size:1.8rem;letter-spacing:2px;line-height:1.4}
+.az-cucharas{font-size:1.7rem;line-height:1.5;word-break:break-all;min-height:2rem}
+.perfil{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:#fff;border:2px solid #cfe3e0;border-radius:var(--radio);padding:14px;margin:14px 0}
+.avatar{width:84px;height:84px;border-radius:50%;background:#dff4f1;color:#064e4e;border:3px solid #14a3a0;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.chico{width:52px;height:52px;font-size:1.4rem}
+.perfil label.campo{font-size:.9rem;margin:8px 0 4px}
+.perfil label.campo:first-child{margin-top:0}
+.pf-file{position:absolute;opacity:0;width:1px;height:1px}
+.mes-quien{display:flex;gap:12px;align-items:center;margin:0 0 14px}
+.gl{margin:8px 0 0;padding-left:22px}.gl li{margin-bottom:6px}
+.leyendas{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.ley{background:#111;color:#fff;font-weight:800;font-size:.78rem;line-height:1.2;padding:10px 14px;border-radius:6px;text-align:center;max-width:230px}
+.menu-m{position:sticky;top:0;z-index:30;background:#fff;border-bottom:2px solid var(--borde)}
+.menu-m summary{list-style:none;cursor:pointer;padding:12px 20px;font-weight:800;color:var(--azul-osc);min-height:48px;display:flex;align-items:center}
+.menu-m summary::-webkit-details-marker{display:none}
+.menu-m-lista{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 14px 14px;max-height:70vh;overflow:auto}
+.menu-m-lista a{display:block;padding:12px;border:1px solid var(--borde);border-radius:10px;text-decoration:none;font-weight:600;color:var(--azul-osc);background:var(--bg)}
+@media(min-width:820px){.menu-m{display:none}}
 </style>
 </head>
 <body>
@@ -370,137 +416,73 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
 
 <header class="top no-print">
   <div class="wrap">
-    <img class="logo" src="./WhatsApp%20Image%202026-11-14%20at%2011.06.11.jpeg" alt="Logo del Hospital Regional Río Grande" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='./assets/aistudio/WhatsApp_Image_2026-11-14_at_11.06.11_482d5138.jpeg';}else{this.style.display='none';}">
+    <img class="logo" src="data:image/jpeg;base64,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" alt="Logo del Hospital Regional Río Grande">
     <div class="nombre">Servicio de Nutrición
       <small>Hospital Regional Río Grande · Tierra del Fuego</small>
     </div>
     <nav aria-label="Secciones">
+      <a href="index.html">← Inicio</a>
       <a href="#herramienta">Mi registro</a>
       <a href="#plato">Mi plato</a>
+      <a href="#armar">Armá tu comida</a>
       <a href="#compras">Compras</a>
+      <a href="#clima">Plan B</a>
       <a href="#etiquetas">Etiquetas</a>
       <a href="#jugar">Jugá</a>
-      <a href="#imc">IMC</a>
       <a href="#recetas">Recetas</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>
 
+<nav class="menu-m no-print" aria-label="Ir a una sección">
+  <details>
+    <summary>☰ Ir a…</summary>
+    <div class="menu-m-lista">
+      <a href="index.html">← Inicio</a>
+      <a href="#herramienta">📋 Mi registro</a>
+      <a href="#plato">🍽️ Mi plato</a>
+      <a href="#armar">🥗 Armá tu comida</a>
+      <a href="#menu">📅 Menú de la semana</a>
+      <a href="#compras">🛒 Compras</a>
+      <a href="#clima">🌬️ Plan B del clima</a>
+      <a href="#azucar">🥄 Azúcar escondida</a>
+      <a href="#etiquetas">🏷️ Etiquetas</a>
+      <a href="#jugar">🎮 Jugá</a>
+      <a href="#imc">🧮 IMC</a>
+      <a href="#recetas">👩‍🍳 Recetas</a>
+      <a href="#contacto">✉️ Contacto</a>
+    </div>
+  </details>
+</nav>
+
 <main>
-<!-- 1. PORTADA -->
-<section class="hero no-print" aria-labelledby="t-hero">
-  <div class="wrap">
-    <div>
-      <h1 id="t-hero">Mi Registro Nutricional</h1>
-      <p class="lead">Anotá tus hábitos todos los días y llevá tu progreso a cada control. Así, tu nutricionista y vos pueden ver juntos cómo te está yendo.</p>
-      <a class="btn" href="#herramienta">Empezar mi registro</a>
-      <a class="btn sec" href="#como">Ver cómo funciona</a>
-    </div>
-    <div class="hero-card" aria-label="Lo que podés hacer">
-      <ul>
-        <li>✅ Registrar tus comidas y hábitos del día</li>
-        <li>📊 Ver tu resumen diario y semanal</li>
-        <li>⚖️ Seguir tu curva de peso y tus objetivos</li>
-        <li>🛒 Armar tu lista de compras semanal</li>
-        <li>🏷️ Aprender a leer etiquetas</li>
-        <li>🎮 Jugar y repasar lo que aprendiste en la consulta</li>
-        <li>🥗 Descubrir recetas mediterráneas simples</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 2. PROBLEMA -->
-<section class="alt no-print" aria-labelledby="t-prob">
-  <div class="wrap">
-    <h2 id="t-prob">Entre una consulta y otra, es fácil perder el hilo</h2>
-    <div class="grid g2">
-      <div class="card">
-        <p>Después de la consulta, el día a día se complica: se olvida qué se comió, cuánta agua se tomó o cómo se durmió. Cuando llega el próximo control, cuesta recordar cómo fue la semana.</p>
-      </div>
-      <div class="card">
-        <p><strong>Esta herramienta te ayuda a</strong> registrar en un minuto por día, ver tus avances y tener algo concreto para conversar con tu nutricionista, sin depender de la memoria.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- OBJETIVO -->
-<section class="no-print" aria-labelledby="t-obj">
-  <div class="wrap">
-    <h2 id="t-obj">Nuestro objetivo</h2>
-    <div class="card objetivo">
-      <p><strong>Mejorar la adherencia al tratamiento nutricional</strong> de las personas que se atienden en el Servicio de Nutrición, acompañándolas entre una consulta y la siguiente con un registro diario simple de sus hábitos.</p>
-      <p style="margin-bottom:6px"><strong>Para lograrlo, buscamos:</strong></p>
-      <ul>
-        <li>Que cada persona se observe y tome conciencia de sus hábitos de alimentación, hidratación, descanso y actividad física.</li>
-        <li>Que vea su evolución (resumen semanal y curva de peso) para sostener la motivación.</li>
-        <li>Que llegue a cada control con información ordenada para conversar con su nutricionista.</li>
-        <li>Que tenga ideas prácticas de comidas mediterráneas para el día a día.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 3. CÓMO FUNCIONA -->
-<section id="como" class="no-print" aria-labelledby="t-como">
-  <div class="wrap">
-    <h2 id="t-como">Cómo funciona</h2>
-    <div class="grid g3">
-      <div class="card"><span class="num">1</span><h3>Registrá tu día</h3><p>Marcá lo que hiciste: comidas, agua, descanso, fruta, actividad física y cómo te sentiste. Lleva un minuto.</p></div>
-      <div class="card"><span class="num">2</span><h3>Mirá tu resumen</h3><p>Ves tu cumplimiento del día y de la semana, hábito por hábito, con un mensaje de ánimo.</p></div>
-      <div class="card"><span class="num">3</span><h3>Mostralo en tu control</h3><p>En la consulta abrís tu resumen y tu curva de peso, y lo revisan juntos con tu nutricionista.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 y 5. CARACTERÍSTICAS Y BENEFICIOS -->
-<section class="alt no-print" aria-labelledby="t-car">
-  <div class="wrap">
-    <h2 id="t-car">Qué incluye</h2>
-    <div class="grid g3">
-      <div class="card"><span class="ico" aria-hidden="true">📝</span><h3>Registro diario</h3><p>Desayuno, almuerzo, merienda y cena, agua, descanso, evacuación, fruta, verduras, actividad física y ánimo.</p></div>
-      <div class="card"><span class="ico" aria-hidden="true">📊</span><h3>Resumen diario y semanal</h3><p>Porcentaje de cumplimiento y barras por hábito para ver en qué venís bien y qué podés reforzar.</p></div>
-      <div class="card"><span class="ico" aria-hidden="true">📈</span><h3>Curva de peso</h3><p>Cargás tu peso en cada control y ves tu evolución junto a tu peso objetivo.</p></div>
-      <div class="card"><span class="ico" aria-hidden="true">🎯</span><h3>Mis objetivos</h3><p>Definí tu peso meta y los hábitos que querés trabajar, y mirá cuánto avanzaste.</p></div>
-      <div class="card"><span class="ico" aria-hidden="true">🥗</span><h3>Recetas mediterráneas</h3><p>Ideas simples con ingredientes fáciles de conseguir y el paso a paso para prepararlas.</p></div>
-      <div class="card"><span class="ico" aria-hidden="true">🩺</span><h3>Vista para tu consulta</h3><p>Una pantalla limpia con todo tu resumen, lista para mostrar, imprimir o guardar en PDF.</p></div>
-      <div class="card"><span class="ico" aria-hidden="true">🛒</span><h3>Lista de compras</h3><p>Armá tu lista semanal por grupos de alimentos y enviala por WhatsApp.</p></div>
-      <div class="card"><span class="ico" aria-hidden="true">🏷️</span><h3>Leer etiquetas</h3><p>Aprendé a interpretar los sellos negros, la tabla nutricional y los ingredientes.</p></div>
-      <div class="card"><span class="ico" aria-hidden="true">🎮</span><h3>Juegos para repasar</h3><p>Armá el plato, verdad o mito, duelo de productos y preguntas rápidas.</p></div>
-    </div>
-    <h3 style="margin-top:34px">Beneficios</h3>
-    <div class="grid g2">
-      <div class="card"><strong>Para vos</strong><p>Más constancia, más conciencia de tus hábitos y la motivación de ver tu progreso.</p></div>
-      <div class="card"><strong>Para el equipo de salud</strong><p>Información ordenada para dialogar en cada control y ajustar el acompañamiento.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- HERRAMIENTA INTERACTIVA -->
 <section id="herramienta" aria-labelledby="t-her">
   <div class="wrap">
     <h2 id="t-her" class="no-print">Mi registro</h2>
-    <p class="no-print">Tus datos se guardan solo en este celular o computadora. No se envían a ningún lado.</p>
+    <p class="no-print">Tus datos se guardan solo en este celular o computadora. Solo se envían si vos decidís mandar tu resumen a tu nutricionista.</p>
 
-    <div class="perfil-bar no-print" aria-label="Foto de perfil opcional">
-      <div class="perfil-avatar" id="perfil-avatar"><span aria-hidden="true">👤</span></div>
-      <div class="perfil-info">
-        <strong id="perfil-titulo">Tu perfil (opcional)</strong>
-        <small>Si querés, podés agregar una foto tuya para personalizar tu registro. Se guarda solo en este dispositivo.</small>
-        <span class="estado" id="estado-foto" role="status" aria-live="polite"></span>
-      </div>
-      <div class="perfil-acciones">
-        <input type="file" id="input-foto" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">
-        <button class="btn sec chico" type="button" id="btn-elegir-foto">📷 Elegir foto</button>
-        <button class="btn peligro chico" type="button" id="btn-quitar-foto" hidden>Quitar foto</button>
+    <div class="perfil no-print" id="perfil">
+      <div class="avatar" id="pf-av" aria-hidden="true">🙂</div>
+      <div>
+        <label class="campo" for="pf-nom">Nombre y apellido</label>
+        <input type="text" id="pf-nom" autocomplete="name" maxlength="60" placeholder="Así te identifica tu nutricionista">
+        <label class="campo" for="pf-dni">DNI (opcional)</label>
+        <input type="text" id="pf-dni" inputmode="numeric" maxlength="12" placeholder="Solo números">
+        <div class="acciones">
+          <label class="btn sec chico" for="pf-file" style="margin:0">📷 Foto de perfil</label>
+          <input type="file" id="pf-file" class="pf-file" accept="image/*">
+          <button type="button" class="btn peligro chico" id="pf-quitar" hidden>Quitar foto</button>
+        </div>
+        <p style="font-size:.85rem;color:#52626f;margin:8px 0 0">La foto es opcional y queda solo en tu celular: no se incluye en el resumen que enviás.</p>
       </div>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Secciones de mi registro">
       <button class="tab" role="tab" id="tab-hoy" aria-controls="p-hoy" aria-selected="true">📝 Mi día</button>
       <button class="tab" role="tab" id="tab-semana" aria-controls="p-semana" aria-selected="false" tabindex="-1">📊 Mi semana</button>
+      <button class="tab" role="tab" id="tab-mes" aria-controls="p-mes" aria-selected="false" tabindex="-1">📅 Mi mes</button>
       <button class="tab" role="tab" id="tab-peso" aria-controls="p-peso" aria-selected="false" tabindex="-1">⚖️ Peso y objetivos</button>
       <button class="tab" role="tab" id="tab-consulta" aria-controls="p-consulta" aria-selected="false" tabindex="-1">🩺 Mostrar en mi consulta</button>
     </div>
@@ -519,6 +501,8 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
         <div id="dia-texto"></div>
         <div class="progreso" role="progressbar" aria-label="Cumplimiento del día" aria-valuemin="0" aria-valuemax="100" id="dia-barra-rol"><div id="dia-barra" style="width:0%"></div></div>
       </div>
+
+      <div id="meta-semanal" class="meta-card no-print"></div>
 
       <details class="elegir">
         <summary>⚙️ Elegir qué hábitos quiero registrar</summary>
@@ -546,6 +530,13 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
           <legend>Cómo me sentí</legend>
           <div class="opciones" role="radiogroup" aria-label="Estado de ánimo" id="g-animo"></div>
         </fieldset>
+        <fieldset>
+          <legend>Mi hambre</legend>
+          <p class="campo" id="lbl-hambre" style="margin-top:0">¿Con cuánta hambre llegué a la comida principal?</p>
+          <div class="opciones" role="radiogroup" aria-labelledby="lbl-hambre" id="g-hambre"></div>
+          <div class="checks" style="margin-top:12px" id="g-emocional"></div>
+          <p style="margin:8px 0 0;font-size:.9rem;color:#52626f">Esto no suma ni resta en tu porcentaje: solo te ayuda a conocerte y a conversarlo en la consulta.</p>
+        </fieldset>
         <label class="campo" for="nota">Algo que quiero contarle a mi nutricionista</label>
         <textarea id="nota" placeholder="Por ejemplo: tuve un cumpleaños, me costó tomar agua, me sentí con mucha energía…"></textarea>
       </form>
@@ -557,6 +548,29 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
       <div id="semana-contenido"></div>
     </div>
 
+    <!-- MI MES -->
+    <div class="panel" role="tabpanel" id="p-mes" aria-labelledby="tab-mes" hidden>
+      <h3>Mi mes</h3>
+      <p>Un resumen de tus últimos 30 días para mirar tu progreso y compartirlo con tu nutricionista.</p>
+      <div id="mes-contenido"></div>
+      <div class="card mes-envio no-print" style="margin-top:20px">
+        <h3>📤 Enviar mi resumen a mi nutricionista</h3>
+        <p>Es opcional: vos decidís si lo enviás. Revisá el texto, podés corregirlo o borrar lo que no quieras compartir.</p>
+        <div class="mes-quien" id="mes-quien"></div>
+        <div class="checks" style="margin-top:12px"><label class="check"><input type="checkbox" id="mes-notas"><span>Incluir lo que escribí en mis notas</span></label></div>
+        <label class="campo" for="mes-texto" style="margin-top:12px">Mi resumen</label>
+        <textarea id="mes-texto"></textarea>
+        <div class="acciones">
+          <button type="button" class="btn" id="mes-share" hidden>📤 Compartir</button>
+          <a class="btn verde" id="mes-wsp" hidden href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <a class="btn verde" id="mes-mail" href="#">Enviar por correo</a>
+          <button type="button" class="btn sec" id="mes-copiar">Copiar</button>
+        </div>
+        <p class="estado" id="mes-estado" role="status" aria-live="polite"></p>
+        <p style="font-size:.9rem;color:#52626f;margin:8px 0 0">🔒 Al enviarlo, esta información sale de tu celular y llega a quien elijas por WhatsApp o correo. Solo se envía si vos tocás el botón.</p>
+      </div>
+    </div>
+
     <!-- PESO Y OBJETIVOS -->
     <div class="panel" role="tabpanel" id="p-peso" aria-labelledby="tab-peso" hidden>
       <h3>Mi curva de peso</h3>
@@ -566,6 +580,7 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
       <form id="form-peso" class="fila dos" onsubmit="return false" style="margin-top:18px">
         <div><label class="campo" for="peso-fecha">Fecha del control</label><input type="date" id="peso-fecha"></div>
         <div><label class="campo" for="peso-kg">Peso (kg)</label><input type="number" id="peso-kg" step="0.1" min="20" max="400" inputmode="decimal" placeholder="Ej: 72.5"></div>
+        <div><label class="campo" for="peso-cint">Cintura (cm, opcional)</label><input type="number" id="peso-cint" step="0.5" min="30" max="250" inputmode="decimal" placeholder="Ej: 95"></div>
         <div><button class="btn verde" type="submit" id="peso-agregar">Agregar peso</button></div>
       </form>
       <div id="peso-lista" class="tabla-scroll"></div>
@@ -636,8 +651,52 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
   </div>
 </section>
 
+<!-- ARMÁ TU ALMUERZO -->
+<section id="armar" class="alt no-print" aria-labelledby="t-armar">
+  <div class="wrap">
+    <h2 id="t-armar">🍽️ Armá tu comida</h2>
+    <p>Tocá los alimentos que querés comer y mirá cómo queda. Tocá de nuevo para sacarlo.</p>
+    <div class="opciones" role="radiogroup" aria-label="Qué comida armar" id="ar-modo" style="margin-bottom:16px">
+      <label class="opcion"><input type="radio" name="armodo" value="alm" checked><span>🍽️ Almuerzo o cena</span></label>
+      <label class="opcion"><input type="radio" name="armodo" value="des"><span>☕ Desayuno o merienda</span></label>
+    </div>
+    <div class="armar-grid">
+      <div>
+        <div class="plato2" id="ar-plato" role="img" aria-label="Tu plato armado">
+          <div class="pl-verde"><span class="pl-emojis" id="ar-e-verd">·</span><b>½ plato</b><span>Verduras</span></div>
+          <div class="pl-amarillo"><span class="pl-emojis" id="ar-e-cer">·</span><b>¼ plato</b><span>Cereales y hortalizas C</span></div>
+          <div class="pl-naranja"><span class="pl-emojis" id="ar-e-carne">·</span><b>¼ plato</b><span>Carnes y huevo</span></div>
+        </div>
+        <div class="bandeja" id="ar-bandeja" role="img" aria-label="Tu desayuno armado" hidden>
+          <div style="--c:#2fa8d8"><small>🥛 Lácteos</small><span id="ar-b-lac">·</span></div>
+          <div style="--c:#ebb94d"><small>🌾 Cereales</small><span id="ar-b-dcer">·</span></div>
+          <div style="--c:#d32f2f"><small>🍎 Fruta</small><span id="ar-b-fru">·</span></div>
+          <div style="--c:#7cb342"><small>🥑 Para completar</small><span id="ar-b-ext">·</span></div>
+        </div>
+        <div class="ar-aparte" id="ar-apar"></div>
+      </div>
+      <div>
+        <div id="ar-grupos"></div>
+        <div class="msg" id="ar-fb" role="status" aria-live="polite">Tocá alimentos para armar tu plato.</div>
+        <div class="acciones" id="ar-anotar"></div>
+        <p class="estado" id="ar-estado" role="status" aria-live="polite"></p>
+        <button type="button" class="btn sec chico" id="ar-limpiar">Empezar de nuevo</button>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px">✋ Porciones con tu mano</h3>
+    <p>Tu mano es una guía práctica, siempre a mano y a tu medida. Es una referencia aproximada: tu nutricionista te indica las cantidades de tu plan.</p>
+    <div class="manos">
+      <div class="mano" style="--c:#b8431a"><div class="g" aria-hidden="true">✋</div><strong>Palma</strong><p style="margin:6px 0 0;font-size:.95rem">Carne, pollo, pescado: una porción tiene el tamaño y el grosor de tu palma.</p></div>
+      <div class="mano" style="--c:#ebb94d"><div class="g" aria-hidden="true">✊</div><strong>Puño</strong><p style="margin:6px 0 0;font-size:.95rem">Arroz, fideos, papa o legumbres cocidas: más o menos un puño.</p></div>
+      <div class="mano" style="--c:#2f8040"><div class="g" aria-hidden="true">🙌</div><strong>Dos manos juntas</strong><p style="margin:6px 0 0;font-size:.95rem">Verduras: dos puñados o más. ¡Las verduras casi no tienen límite!</p></div>
+      <div class="mano" style="--c:#7b3fe4"><div class="g" aria-hidden="true">👍</div><strong>Pulgar</strong><p style="margin:6px 0 0;font-size:.95rem">Aceite, frutos secos o queso: más o menos un pulgar.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- COMPRAS -->
-<section id="compras" class="alt no-print" aria-labelledby="t-compras">
+<section id="compras" class="no-print" aria-labelledby="t-compras">
   <div class="wrap">
     <h2 id="t-compras">🛒 Mi lista de compras semanal</h2>
     <p>Tocá los alimentos que querés comprar esta semana y armá tu lista con todos los grupos. Después llevala al súper en el celular o enviala por WhatsApp.</p>
@@ -668,7 +727,112 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
   </div>
 </section>
 
+<!-- MENÚ SEMANAL -->
+<section id="menu" class="alt no-print" aria-labelledby="t-menu">
+  <div class="wrap">
+    <h2 id="t-menu">📅 Mi menú de la semana</h2>
+    <p>Elegí qué vas a cocinar cada día y después pasá todos los ingredientes a tu lista de compras con un solo toque. Organizarte te ayuda a comer mejor y a gastar menos.</p>
+    <div class="mn-grid" id="mn-dias"></div>
+    <div class="acciones">
+      <button type="button" class="btn verde" id="mn-agregar">🛒 Agregar los ingredientes a mi lista de compras</button>
+      <button type="button" class="btn peligro chico" id="mn-borrar">Borrar el menú</button>
+    </div>
+    <p class="estado" id="mn-estado" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- PLAN B CLIMA -->
+<section id="clima" class="no-print" aria-labelledby="t-clima">
+  <div class="wrap">
+    <h2 id="t-clima">🌬️ Plan B para los días de viento y frío</h2>
+    <p>Vivimos en una isla y el clima a veces complica salir a moverse. Pero no tiene que ser una excusa: siempre hay una forma de cuidarse.</p>
+    <h3>¿Cómo está el día hoy?</h3>
+    <div class="opciones" role="radiogroup" aria-label="Clima de hoy" id="cl-opc">
+      <label class="opcion"><input type="radio" name="clima" value="lindo"><span>☀️ Lindo</span></label>
+      <label class="opcion"><input type="radio" name="clima" value="viento"><span>🌬️ Mucho viento</span></label>
+      <label class="opcion"><input type="radio" name="clima" value="lluvia"><span>🌧️ Lluvia o nieve</span></label>
+      <label class="opcion"><input type="radio" name="clima" value="frio"><span>🥶 Mucho frío</span></label>
+    </div>
+    <div class="card" id="cl-sug" style="margin-top:14px" role="status" aria-live="polite"><p style="margin:0">Elegí cómo está el día y te sugiero qué hacer.</p></div>
+
+    <h3 style="margin-top:32px">⏱️ Rutina de 10 minutos en casa</h3>
+    <p>Sin equipos y a tu ritmo. Si tenés dolor, alguna indicación médica o una limitación, consultá antes con tu profesional y adaptá los ejercicios.</p>
+    <div class="rut">
+      <div class="rut-paso" id="cl-paso" aria-live="polite">Tocá "Empezar" cuando estés listo.</div>
+      <div class="rut-t" id="cl-tiempo" aria-hidden="true">10:00</div>
+      <div class="acciones">
+        <button type="button" class="btn verde" id="cl-ini">▶ Empezar</button>
+        <button type="button" class="btn sec chico" id="cl-rei">Reiniciar</button>
+      </div>
+      <ol id="cl-lista"></ol>
+    </div>
+
+    <h3 style="margin-top:32px">💧 Hidratación y 😴 sueño en la isla</h3>
+    <div class="grid g2">
+      <div class="card"><h3>💧 Hidratación</h3><p style="margin:0">Con el frío da menos sed, pero el cuerpo igual necesita líquido. Dejá una botella a la vista, tomá un vaso al levantarte y otro antes de cada comida. También suman las infusiones y los caldos sin azúcar. Tu nutricionista te indica cuánto necesitás.</p></div>
+      <div class="card"><h3>😴 Sueño</h3><p style="margin:0">En verano hay luz hasta muy tarde: probá con cortinas oscuras o antifaz. En invierno, con pocas horas de luz, salí unos minutos a la luz de la mañana. Todo el año: horarios parecidos, pantallas apagadas una hora antes y una cena liviana.</p></div>
+    </div>
+
+    <h3 style="margin-top:32px">¿Por qué suman?</h3>
+    <div class="grid g3">
+      <div class="card"><h3>🏃 Actividad física</h3><p style="margin:0">Mover el cuerpo mejora el ánimo, el sueño y la energía, y ayuda a sostener los cambios de hábitos. Podés sumarla de a 10 minutos, varias veces al día.</p></div>
+      <div class="card"><h3>😴 Dormir bien</h3><p style="margin:0">Dormir poco puede aumentar el apetito y las ganas de comer alimentos muy calóricos. Descansar te ayuda a elegir mejor.</p></div>
+      <div class="card"><h3>💧 Tomar líquido</h3><p style="margin:0">Estar bien hidratado ayuda al funcionamiento del cuerpo. Y a veces la sed se confunde con hambre.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ISLA -->
+<section id="isla" class="alt no-print" aria-labelledby="t-isla">
+  <div class="wrap">
+    <h2 id="t-isla">🏝️ Vivir en la isla y comer bien</h2>
+    <h3>Cuando como afuera</h3>
+    <details>
+      <summary>🥩 Asado con amigos o familia</summary>
+      <p>Empezá con ensalada y agua. Elegí cortes más magros, pollo o pescado a la parrilla y acompañá con verduras asadas. Servite una vez y comé despacio.</p>
+    </details>
+    <details>
+      <summary>🎂 Cumpleaños y reuniones</summary>
+      <p>No llegues con mucha hambre: comé algo antes. Elegí lo que más te gusta, servite una porción y disfrutala despacio, sin culpa.</p>
+    </details>
+    <details>
+      <summary>🧉 Mate y merienda</summary>
+      <p>Probá tomarlo sin azúcar o endulzar cada vez menos. Acompañalo con una fruta, tostadas integrales o frutos secos, en lugar de facturas todos los días.</p>
+    </details>
+    <details>
+      <summary>🎒 Viajes y trabajo</summary>
+      <p>Llevá fruta, frutos secos o un yogur, y una botella de agua siempre a mano. Así evitás comprar bebidas azucaradas o snacks de paso.</p>
+    </details>
+
+    <h3 style="margin-top:30px">Productos de nuestra zona</h3>
+    <div class="grid g3">
+      <div class="card"><span class="ico" aria-hidden="true">🐟</span><h3>Pescado de mar</h3><p style="margin:0">Al horno, a la plancha o en cazuela con verduras.</p></div>
+      <div class="card"><span class="ico" aria-hidden="true">🦪</span><h3>Mejillones</h3><p style="margin:0">Al vapor con limón, ajo y perejil.</p></div>
+      <div class="card"><span class="ico" aria-hidden="true">🐑</span><h3>Cordero</h3><p style="margin:0">Cortes magros al horno con verduras, sacando la grasa visible.</p></div>
+      <div class="card"><span class="ico" aria-hidden="true">🫐</span><h3>Calafate</h3><p style="margin:0">En temporada, sobre yogur o avena.</p></div>
+      <div class="card"><span class="ico" aria-hidden="true">🥬</span><h3>Verduras de huerta</h3><p style="margin:0">En ensaladas, sopas y tortillas: cuanto más colores, mejor.</p></div>
+      <div class="card"><span class="ico" aria-hidden="true">🥔</span><h3>Papa</h3><p style="margin:0">Hervida o al horno con cáscara. Va en el cuarto de los cereales y hortalizas C.</p></div>
+    </div>
+    <p class="consejo" style="margin-top:18px">La disponibilidad cambia según la temporada y los comercios. Tu nutricionista te indica cuáles elegir y en qué cantidad.</p>
+  </div>
+</section>
+
 <!-- ETIQUETAS -->
+<!-- AZÚCAR ESCONDIDA -->
+<section id="azucar" class="alt no-print" aria-labelledby="t-azu">
+  <div class="wrap">
+    <h2 id="t-azu">🥄 Azúcar escondida</h2>
+    <p>Muchos productos tienen más azúcar de lo que parece. Elegí uno y mirá cuántas cucharaditas hay en una porción.</p>
+    <label class="campo" for="az-sel">Producto</label>
+    <select id="az-sel"></select>
+    <div class="card" style="margin-top:14px;background:#fff" role="status" aria-live="polite">
+      <div class="az-cucharas" id="az-cuch" aria-hidden="true"></div>
+      <p id="az-txt" style="margin:8px 0 0;font-weight:700"></p>
+    </div>
+    <p class="consejo" style="margin-top:14px">Los valores son aproximados y cambian según la marca: en la etiqueta de tu producto, mirá "azúcares" en la tabla nutricional. Una cucharadita equivale a unos 5 g. La OMS recomienda que los azúcares libres sean menos del 10 % de las calorías del día, y que lo ideal sea menos del 5 %. Tu nutricionista te indica qué te conviene a vos.</p>
+  </div>
+</section>
+
 <section id="etiquetas" class="no-print" aria-labelledby="t-et">
   <div class="wrap">
     <h2 id="t-et">🏷️ Aprendé a leer etiquetas</h2>
@@ -710,6 +874,62 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
     <h3 style="margin-top:32px">⚖️ Duelo de productos: ¿cuál elegís?</h3>
     <p>Mirá los dos productos y elegí el que conviene más para el día a día. Los datos son de ejemplo.</p>
     <div class="card" style="background:#fff"><div id="et-juego"></div></div>
+
+    <h3 style="margin-top:36px">📖 Guía completa para leer una etiqueta</h3>
+    <p>Material elaborado por la Lic. M. Cecilia González Candussi, Servicio de Nutrición del Hospital Regional Río Grande.</p>
+    <details class="receta">
+      <summary>🔎 Qué datos trae una etiqueta</summary>
+      <div style="padding:0 20px 16px">
+        <p>La etiqueta o rótulo de un alimento permite conocer sus características, su forma de preparación, manipulación y conservación, su composición y sus propiedades nutricionales.</p>
+        <ul class="gl">
+          <li><b>Identificación del lote</b></li>
+          <li><b>Fecha de vencimiento</b></li>
+          <li><b>Denominación del producto</b></li>
+          <li><b>Información nutricional</b></li>
+          <li><b>Lista de ingredientes:</b> acá figuran también los alérgenos (leche, soja, maní, trigo, huevo…)</li>
+          <li><b>Modo de conservación</b></li>
+          <li><b>Contenido neto</b></li>
+          <li><b>Identificación del origen</b></li>
+        </ul>
+        <p class="consejo">Los alimentos libres de gluten deben llevar obligatoriamente impreso en el envase el símbolo y la leyenda <strong>"SIN T.A.C.C."</strong>.</p>
+      </div>
+    </details>
+    <details class="receta" open>
+      <summary>⬛ Los sellos de advertencia (rotulado frontal)</summary>
+      <div style="padding:0 20px 16px">
+        <p>Es una herramienta que informa en el frente del envase las características de nutrientes del alimento. Cada sello muestra el exceso de un nutriente crítico para la salud. Su consumo en exceso puede ser un factor de riesgo para enfermedades crónicas no transmisibles, como la diabetes y la hipertensión.</p>
+        <div class="octs" style="justify-content:flex-start">
+          <span class="oct">EXCESO EN SODIO</span><span class="oct">EXCESO EN AZÚCARES</span><span class="oct">EXCESO EN GRASAS SATURADAS</span><span class="oct">EXCESO EN GRASAS TOTALES</span><span class="oct">EXCESO EN CALORÍAS</span>
+        </div>
+        <h4 style="margin:18px 0 6px">¿Por qué se advierte sobre cafeína y edulcorantes?</h4>
+        <div class="leyendas"><span class="ley">CONTIENE EDULCORANTES, NO RECOMENDABLE EN NIÑOS/AS</span><span class="ley">CONTIENE CAFEÍNA. EVITAR EN NIÑOS/AS</span></div>
+        <p>Los edulcorantes pueden producir cambios de apetito y aumentar la preferencia por el gusto dulce. El consumo de cafeína puede generar ansiedad, hiperactividad, problemas de sueño y elevación de la tensión arterial.</p>
+        <h4 style="margin:18px 0 6px">Si el alimento contiene al menos un sello…</h4>
+        <ul class="gl"><li>No podrá comercializarse en kioscos escolares.</li><li>No podrá promocionar ninguna otra virtud del producto (por ejemplo: light, contiene vitaminas, fuente de calcio, etc.).</li></ul>
+        <h4 style="margin:18px 0 6px">Alimentos que no están obligados a llevar sellos</h4>
+        <ul class="gl">
+          <li>Los alimentos para propósitos médicos específicos y los suplementos dietarios.</li>
+          <li>Las fórmulas para lactantes, niños y niñas hasta los 36 meses de edad.</li>
+          <li>Los alimentos preparados en restaurantes o comercios gastronómicos.</li>
+          <li>Los vegetales en estado natural.</li>
+          <li>Las carnes frescas, el huevo fresco de gallina y de otras especies, las legumbres o los cereales secos, siempre que no hayan sido adicionados con azúcares, sodio y/o grasas.</li>
+          <li>El azúcar, los aceites vegetales, los frutos secos y la sal común de mesa.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="receta">
+      <summary>💡 Tips para consumir menos alimentos con sellos negros</summary>
+      <div style="padding:0 20px 16px">
+        <ul class="gl">
+          <li>Consumí variedad de frutas y verduras frescas a diario.</li>
+          <li>En lugar de bebidas saborizadas y endulzadas, bebé agua y agregale gajos de fruta, hierbas aromáticas o especias.</li>
+          <li>En lugar de llevar al colegio galletitas dulces o alfajores comerciales, llevá galletas, bizcochuelos caseros o sanguchitos de pan integral.</li>
+          <li>Probá untar tus galletas o tostadas con untables caseros de legumbres, huevos, compotas de frutas, etc.</li>
+          <li>Optá por snacks saludables como cereales sin azúcar agregada, semillas o frutas secas.</li>
+          <li>Probá aderezos caseros con aceite de oliva, aceitunas, albahaca, ajo, cebolla, etc.</li>
+        </ul>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -874,7 +1094,7 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
     <div class="grid g2">
       <div class="card">
         <h3>🔒 Tus datos son tuyos</h3>
-        <p>Lo que registrás se guarda únicamente en el navegador de este dispositivo. No hay cuentas, ni servidores, ni envío de información. Por eso conviene descargar una copia de vez en cuando y no usar un dispositivo compartido.</p>
+        <p>Lo que registrás se guarda únicamente en el navegador de este dispositivo. No hay cuentas ni servidores. La información solo sale de tu celular si vos decidís enviar tu resumen mensual a tu nutricionista. Por eso conviene descargar una copia de vez en cuando y no usar un dispositivo compartido.</p>
       </div>
       <div class="aviso">
         <h3 style="color:#7c2d12">Aviso de uso</h3>
@@ -906,10 +1126,14 @@ footer{background:linear-gradient(135deg,#064e4e,#0b7a7a)}
       <strong>Hospital Regional Río Grande · Servicio de Nutrición</strong><br>
       Río Grande, Tierra del Fuego, Argentina
     </div>
+    <div>Lic. en Nutrición María Cecilia Gonzalez Candussi · MP 1668</div>
     <div>Herramienta educativa de acompañamiento. No reemplaza la consulta profesional.</div>
   </div>
 </footer>
 
+<script>
+document.querySelector('.menu-m').addEventListener('click',function(e){if(e.target.closest('.menu-m-lista a'))this.querySelector('details').removeAttribute('open');});
+</script>
 <script>
 (function(){
 'use strict';
@@ -940,12 +1164,11 @@ var CARAS=[[1,'😞','Muy mal'],[2,'🙁','Mal'],[3,'😐','Normal'],[4,'🙂','
 
 /* ---------- Estado ---------- */
 var S=cargar();
-function vacio(){return {entries:{},weights:[],goals:{},nombre:'',foto:'',config:{},compras:{items:[]}};}
-function fotoValida(u){return typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u);}
+function vacio(){return {entries:{},weights:[],goals:{},nombre:'',config:{},compras:{items:[]},meta:{texto:'',dias:{}},menu:{},perfil:{dni:'',foto:''}};}
 function cargar(){
   try{
     var r=JSON.parse(localStorage.getItem(KEY));
-    if(r&&typeof r==='object'){var v=vacio();for(var k in v){if(r[k]!==undefined)v[k]=r[k];}if(v.foto&&!fotoValida(v.foto))v.foto='';return v;}
+    if(r&&typeof r==='object'){var v=vacio();for(var k in v){if(r[k]!==undefined)v[k]=r[k];}return v;}
   }catch(e){}
   return vacio();
 }
@@ -985,81 +1208,8 @@ function tieneRegistro(e){
   return false;
 }
 
-/* ---------- Foto de perfil opcional ---------- */
-function avatarHTML(){
-  var alt=S.nombre?'Foto de perfil de '+esc(S.nombre):'Tu foto de perfil';
-  if(fotoValida(S.foto))return '<img src="'+S.foto+'" alt="'+alt+'">';
-  var ini=S.nombre?esc(S.nombre.trim().charAt(0).toUpperCase()):'👤';
-  return '<span aria-hidden="true">'+ini+'</span>';
-}
-function renderFoto(){
-  var av=$('perfil-avatar'),tit=$('perfil-titulo'),btnQ=$('btn-quitar-foto'),btnE=$('btn-elegir-foto');
-  if(!av)return;
-  av.innerHTML=avatarHTML();
-  if(tit)tit.textContent=S.nombre?S.nombre:'Tu perfil (opcional)';
-  if(btnQ)btnQ.hidden=!fotoValida(S.foto);
-  if(btnE)btnE.textContent=fotoValida(S.foto)?'📷 Cambiar foto':'📷 Elegir foto';
-}
-function procesarImagen(file,cb){
-  var reader=new FileReader();
-  reader.onerror=function(){cb(new Error('lectura'));};
-  reader.onload=function(){
-    var img=new Image();
-    img.onerror=function(){cb(new Error('imagen'));};
-    img.onload=function(){
-      var max=240,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
-      if(!w||!h){cb(new Error('tamano'));return;}
-      var lado=Math.min(w,h),sx=Math.round((w-lado)/2),sy=Math.round((h-lado)/2);
-      var canvas=document.createElement('canvas');
-      canvas.width=max;canvas.height=max;
-      var ctx=canvas.getContext('2d');
-      ctx.fillStyle='#ffffff';
-      ctx.fillRect(0,0,max,max);
-      ctx.drawImage(img,sx,sy,lado,lado,0,0,max,max);
-      try{
-        var dataUrl=canvas.toDataURL('image/jpeg',0.82);
-        cb(null,dataUrl);
-      }catch(err){cb(err);}
-    };
-    img.src=reader.result;
-  };
-  reader.readAsDataURL(file);
-}
-if($('btn-elegir-foto')&&$('input-foto')){
-  $('btn-elegir-foto').addEventListener('click',function(){$('input-foto').click();});
-  $('input-foto').addEventListener('change',function(ev){
-    var f=ev.target.files&&ev.target.files[0];
-    if(!f)return;
-    if(!f.type||f.type.indexOf('image/')!==0){
-      estado('Elegí un archivo de imagen (JPG o PNG).','estado-foto');
-      ev.target.value='';
-      return;
-    }
-    estado('Procesando foto…','estado-foto');
-    procesarImagen(f,function(err,dataUrl){
-      ev.target.value='';
-      if(err||!dataUrl){
-        estado('No se pudo cargar esa foto. Probá con otra imagen.','estado-foto');
-        return;
-      }
-      S.foto=dataUrl;
-      guardar('Foto guardada en este dispositivo ✓','estado-foto');
-      renderFoto();
-      if($('p-consulta')&&!$('p-consulta').hidden)renderConsulta();
-    });
-  });
-}
-if($('btn-quitar-foto')){
-  $('btn-quitar-foto').addEventListener('click',function(){
-    S.foto='';
-    guardar('Foto quitada','estado-foto');
-    renderFoto();
-    if($('p-consulta')&&!$('p-consulta').hidden)renderConsulta();
-  });
-}
-
 /* ---------- Pestañas ---------- */
-var tabs=['hoy','semana','peso','consulta'];
+var tabs=['hoy','semana','mes','peso','consulta'];
 function mostrarTab(nombre,foco){
   tabs.forEach(function(t){
     var sel=t===nombre;
@@ -1070,6 +1220,7 @@ function mostrarTab(nombre,foco){
   if(nombre==='semana')renderSemana();
   if(nombre==='peso')renderPeso();
   if(nombre==='consulta')renderConsulta();
+  document.dispatchEvent(new CustomEvent('rn-tab',{detail:nombre}));
   if(foco)$('tab-'+nombre).focus();
 }
 tabs.forEach(function(t,i){
@@ -1108,6 +1259,9 @@ function renderForm(){
   $('g-animo').innerHTML=CARAS.map(function(c){
     return '<label class="opcion cara"><input type="radio" name="animo" value="'+c[0]+'"'+(e.animo===c[0]?' checked':'')+'><span aria-hidden="true">'+c[1]+'</span><span class="sr" style="position:absolute;left:-999px">'+c[2]+'</span></label>';
   }).join('');
+  var HAM=[[1,'1 · Sin hambre'],[2,'2 · Poca'],[3,'3 · Normal'],[4,'4 · Mucha'],[5,'5 · Muchísima']];
+  $('g-hambre').innerHTML=HAM.map(function(c){return '<label class="opcion"><input type="radio" name="hambre" value="'+c[0]+'"'+(e.hambre===c[0]?' checked':'')+'><span>'+c[1]+'</span></label>';}).join('');
+  $('g-emocional').innerHTML=checkHTML('emocional','Comí sin hambre (por ansiedad, aburrimiento o costumbre)',e.emocional);
   $('nota').value=e.nota||'';
   resumenDia();
   renderConfig();
@@ -1138,6 +1292,7 @@ $('form-dia').addEventListener('change',function(ev){
   if(t.dataset.bool){entrada()[t.dataset.bool]=t.checked;}
   else if(t.name==='calidad'){entrada().calidad=+t.value;}
   else if(t.name==='animo'){entrada().animo=+t.value;}
+  else if(t.name==='hambre'){entrada().hambre=+t.value;}
   else return;
   guardar();resumenDia();
 });
@@ -1243,9 +1398,9 @@ function progresoObjetivo(){
 }
 function listaPesos(){
   var pts=pesosOrdenados();if(!pts.length)return '';
-  var h='<table><thead><tr><th>Fecha</th><th>Peso</th><th><span class="sr" style="position:absolute;left:-999px">Acción</span></th></tr></thead><tbody>';
+  var h='<table><thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th><span class="sr" style="position:absolute;left:-999px">Acción</span></th></tr></thead><tbody>';
   pts.slice().reverse().forEach(function(p){
-    h+='<tr><td>'+esc(fmt(p.date,true))+'</td><td>'+p.kg+' kg</td><td><button type="button" class="dato-borrar" data-del="'+p.date+'" aria-label="Quitar el peso del '+esc(fmt(p.date))+'">Quitar</button></td></tr>';
+    h+='<tr><td>'+esc(fmt(p.date,true))+'</td><td>'+p.kg+' kg</td><td>'+(p.cint?p.cint+' cm':'–')+'</td><td><button type="button" class="dato-borrar" data-del="'+p.date+'" aria-label="Quitar el peso del '+esc(fmt(p.date))+'">Quitar</button></td></tr>';
   });
   return h+'</tbody></table>';
 }
@@ -1268,7 +1423,9 @@ $('form-peso').addEventListener('submit',function(){
   if(!f||!(kg>=20&&kg<=400)){estado('Revisá la fecha y el peso (entre 20 y 400 kg).','estado');alert('Revisá la fecha y el peso: tiene que ser un número entre 20 y 400 kg.');return;}
   kg=Math.round(kg*10)/10;
   S.weights=S.weights.filter(function(p){return p.date!==f;});
-  S.weights.push({date:f,kg:kg});
+  var ci=parseFloat(String($('peso-cint').value).replace(',','.'));
+  var reg={date:f,kg:kg};if(ci>=30&&ci<=250)reg.cint=Math.round(ci*10)/10;
+  S.weights.push(reg);$('peso-cint').value='';
   $('peso-kg').value='';
   guardar('Peso guardado ✓','estado-obj');renderPeso();
 });
@@ -1292,10 +1449,8 @@ function renderConsulta(){
   var dias=ultimosDias(7);var reg=0,suma=0;
   dias.forEach(function(d){var e=S.entries[d];if(tieneRegistro(e)){reg++;suma+=pctDia(e).pct;}});
   var prom=reg?Math.round(suma/reg):0;
-  var h='<div class="consulta-cab">';
-  if(fotoValida(S.foto))h+='<div class="perfil-avatar">'+avatarHTML()+'</div>';
-  h+='<div><h3 style="margin:0">Resumen para mi control'+(S.nombre?' · '+esc(S.nombre):'')+'</h3>';
-  h+='<p class="solo-imprimir" style="margin:4px 0 0">Hospital Regional Río Grande · Servicio de Nutrición · Emitido el '+esc(fmt(hoy(),true))+'</p></div></div>';
+  var h='<h3>Resumen para mi control'+(S.nombre?' · '+esc(S.nombre):'')+'</h3>';
+  h+='<p class="solo-imprimir">Hospital Regional Río Grande · Servicio de Nutrición · Emitido el '+esc(fmt(hoy(),true))+'</p>';
   h+='<div class="kpis"><div class="kpi"><b>'+reg+' de 7</b><span>días registrados</span></div><div class="kpi"><b>'+prom+'%</b><span>cumplimiento promedio</span></div></div>';
   h+='<h3>Mi curva de peso</h3>'+graficoPeso();
   h+='<div class="kpis">'+kpisPeso()+'</div>';
@@ -1322,7 +1477,7 @@ function renderConsulta(){
   h+='<p class="solo-imprimir" style="font-size:.8rem;margin-top:20px">Registro realizado por el propio paciente. Herramienta educativa que no reemplaza la consulta profesional.</p>';
   $('consulta-contenido').innerHTML=h;
 }
-$('nombre').addEventListener('input',function(){S.nombre=$('nombre').value;guardar();renderFoto();renderConsulta();});
+$('nombre').addEventListener('input',function(){S.nombre=$('nombre').value;guardar();renderConsulta();});
 $('btn-imprimir').addEventListener('click',function(){window.print();});
 
 /* ---------- DATOS ---------- */
@@ -1342,8 +1497,7 @@ $('file-import').addEventListener('change',function(ev){
       if(!confirm('Esto reemplaza los datos actuales de este dispositivo por los de la copia. ¿Continuar?'))return;
       var v=vacio();for(var k in v){if(d[k]!==undefined)v[k]=d[k];}
       if(!Array.isArray(v.weights))v.weights=[];
-      if(v.foto&&!fotoValida(v.foto))v.foto='';
-      S=v;guardar('Copia cargada ✓');renderForm();renderFoto();mostrarTab('hoy');document.dispatchEvent(new Event('rn-cambio'));
+      S=v;guardar('Copia cargada ✓');renderForm();mostrarTab('hoy');document.dispatchEvent(new Event('rn-cambio'));
     }catch(e){alert('No se pudo leer el archivo. Asegurate de elegir una copia descargada desde esta página.');}
     ev.target.value='';
   };
@@ -1353,12 +1507,13 @@ $('btn-borrar').addEventListener('click',function(){
   if(!confirm('Se van a borrar todos tus registros, pesos y objetivos de este dispositivo. Esto no se puede deshacer. ¿Querés continuar?'))return;
   S=vacio();
   try{localStorage.removeItem(KEY);}catch(e){}
-  renderForm();renderFoto();mostrarTab('hoy');estado('Datos borrados');document.dispatchEvent(new Event('rn-cambio'));
+  renderForm();mostrarTab('hoy');estado('Datos borrados');document.dispatchEvent(new Event('rn-cambio'));
 });
 
-window.RN={get:function(){return S;},save:function(m,d){guardar(m,d);}};
+window.RN={get:function(){return S;},save:function(m,d){guardar(m,d);},refrescar:function(){renderForm();},
+  activos:activos,cumple:cumple,pctDia:pctDia,tieneRegistro:tieneRegistro,graficoPeso:graficoPeso,kpisPeso:kpisPeso,
+  pesosOrdenados:pesosOrdenados,parse:parse,iso:iso,hoy:hoy,ultimosDias:ultimosDias,esc:esc,fmt:fmt};
 renderForm();
-renderFoto();
 })();
 </script>
 <script>
@@ -1524,12 +1679,14 @@ function mensaje(p){
 
 /* ================= LISTA DE COMPRAS ================= */
 var G=[
-  ['verd','🥦','Verduras','#2f8040','#ffffff',['Lechuga','Tomate','Zanahoria','Zapallito','Zapallo','Cebolla','Acelga','Espinaca','Brócoli','Morrón','Pepino','Remolacha']],
-  ['fruta','🍎','Frutas de estación','#d32f2f','#ffffff',['Manzana','Banana','Naranja','Mandarina','Pera','Frutillas','Durazno','Limón']],
-  ['cer','🌾','Cereales, legumbres y hortalizas C','#ebb94d','#3f2c00',['Avena','Arroz','Fideos','Pan integral','Lentejas','Garbanzos','Porotos','Papa','Batata','Choclo','Polenta']],
-  ['carne','🍗','Carnes, pescados y huevos','#b8431a','#ffffff',['Pollo','Merluza','Carne vacuna magra','Huevos','Atún al natural']],
-  ['lac','🥛','Lácteos','#2fa8d8','#06324a',['Leche','Yogur natural','Queso fresco','Ricota']],
-  ['acei','🫒','Aceites, frutos secos y condimentos','#7cb342','#1d3a05',['Aceite de oliva','Nueces','Almendras','Semillas','Orégano','Ajo']]
+  ['verd','🥦','Verduras','#2f8040','#ffffff',['Lechuga','Tomate','Zanahoria','Zapallito','Zapallo','Cebolla','Acelga','Espinaca','Brócoli','Coliflor','Repollo','Berenjena','Morrón','Pepino','Remolacha','Rúcula','Puerro','Apio','Chauchas','Rabanitos']],
+  ['fruta','🍎','Frutas de estación','#d32f2f','#ffffff',['Manzana','Banana','Naranja','Mandarina','Pera','Frutillas','Durazno','Ciruela','Kiwi','Uvas','Pomelo','Limón','Sandía','Melón','Ananá','Cerezas','Frutas congeladas sin azúcar']],
+  ['cer','🌾','Cereales, legumbres y hortalizas C','#ebb94d','#3f2c00',['Avena','Arroz','Arroz integral','Fideos','Fideos integrales','Pan integral','Lentejas','Garbanzos','Porotos','Arvejas','Papa','Batata','Choclo','Polenta','Sémola','Quinoa','Harina integral']],
+  ['carne','🍗','Carnes, pescados y huevos','#b8431a','#ffffff',['Pollo','Pavo','Merluza','Pescado de mar','Mejillones','Atún al natural','Caballa en lata','Sardinas en lata','Carne vacuna magra','Cordero','Cerdo magro','Huevos']],
+  ['lac','🥛','Lácteos','#2fa8d8','#06324a',['Leche','Yogur natural','Queso fresco','Ricota','Queso port salut','Queso rallado','Bebida vegetal']],
+  ['acei','🫒','Aceites, frutos secos y condimentos','#7cb342','#1d3a05',['Aceite de oliva','Aceite de girasol','Palta','Nueces','Almendras','Maní sin sal','Semillas de girasol','Semillas de chía','Semillas de lino','Pasas de uva','Orégano','Ajo','Perejil','Albahaca','Pimentón','Comino','Canela','Ají molido']],
+  ['beb','☕','Bebidas e infusiones','#1a7f8e','#ffffff',['Agua','Soda','Té','Mate cebado','Café','Infusiones de hierbas']],
+  ['desp','🥫','Despensa y conservas','#8d6e63','#ffffff',['Tomate triturado','Lentejas en lata','Garbanzos en lata','Choclo en lata','Cacao amargo','Vinagre','Mostaza']]
 ];
 var OTRO=['otro','🛍️','Otros','#7b3fe4','#ffffff'];
 var GG=G.concat([OTRO]);
@@ -1700,10 +1857,10 @@ if($('j3')){
 
 /* ================= ETIQUETAS: ZONAS ================= */
 var ZT={
-  oct:['Los sellos negros','En Argentina, la ley de Promoción de la Alimentación Saludable obliga a poner sellos negros en el frente de los envases cuando un producto tiene exceso de azúcares, sodio, grasas saturadas, grasas totales o calorías. Cuantos más sellos, más conviene dejarlo para ocasiones especiales y elegir opciones con menos sellos o sin sellos.','#111111'],
-  porcion:['La porción','Mirá cuánto es una porción y cuántas porciones trae el envase: un paquete "chico" puede traer varias porciones. Para comparar dos productos, usá siempre la columna "por 100 g", así comparás en igualdad de condiciones.','#0b7a7a'],
-  tabla:['La información nutricional','Fijate sobre todo en azúcares, grasas saturadas y sodio (la sal): conviene que sean bajos. La fibra, en cambio, conviene que sea alta. Si un número te parece alto, compará con otro producto similar.','#d32f2f'],
-  ing:['Los ingredientes','Se enumeran de mayor a menor cantidad: los primeros son los que más tiene el producto. Si el azúcar o la grasa aparecen entre los primeros, hay mucho. El azúcar tiene muchos nombres: jarabe de maíz, glucosa, dextrosa, maltodextrina, miel, azúcar invertido. Una lista corta y que reconozcas suele ser buena señal.','#5c8f1f']
+  oct:['Los sellos negros','En Argentina, la ley de Promoción de la Alimentación Saludable obliga a poner sellos negros en el frente de los envases cuando un producto tiene exceso de azúcares, sodio, grasas saturadas, grasas totales o calorías. Cada sello muestra el exceso de un nutriente crítico: sodio, azúcares, grasas saturadas, grasas totales o calorías. Su consumo en exceso es un factor de riesgo para enfermedades como la diabetes y la hipertensión. Cuantos más sellos, más conviene dejarlo para ocasiones especiales y elegir opciones con menos sellos o sin sellos.','#111111'],
+  porcion:['La porción','Toda la información nutricional de la etiqueta se basa en una porción del alimento, y figura su equivalente en medidas caseras (por ejemplo, 3 galletitas o 1 vaso). Mirá cuántas porciones trae el envase: un paquete "chico" puede traer varias. Para comparar dos productos, usá siempre la columna "por 100 g", así comparás en igualdad de condiciones.','#0b7a7a'],
+  tabla:['La información nutricional','El valor diario es la ingesta diaria recomendada de un nutriente, y el % de valor diario te dice cuánto cubre esa porción: 5 % o menos es bajo en ese nutriente y 20 % o más es alto. Fijate sobre todo en azúcares, grasas saturadas y sodio (la sal): conviene que sean bajos. Los azúcares añadidos son los que se agregaron al producto y figuran entre los ingredientes (sacarosa, lactosa, jarabe de glucosa, miel, etc.). La fibra, en cambio, conviene que sea alta. Si un número te parece alto, compará con otro producto similar.','#d32f2f'],
+  ing:['Los ingredientes','Se enumeran de mayor a menor cantidad: los primeros son los que más tiene el producto. Si el azúcar o la grasa aparecen entre los primeros, hay mucho. El azúcar tiene muchos nombres: jarabe de maíz, glucosa, dextrosa, maltodextrina, miel, azúcar invertido. Acá también figuran los alérgenos, como leche, soja, maní, trigo y huevo. Una lista corta y que reconozcas suele ser buena señal.','#5c8f1f']
 };
 $('et-paquete').addEventListener('click',function(ev){
   var b=ev.target.closest('.zona');if(!b)return;
@@ -1779,9 +1936,406 @@ $('et-juego').addEventListener('click',function(ev){
   $('et-juego').querySelector('.sig button').focus();
 });
 
+window.RNC={G:G,grupoDe:grupoDe,buscar:buscar,render:renderCompras,datos:datos};
 renderCompras();
 eIni();
 })();
 </script>
+<script>
+(function(){
+'use strict';
+/* Completá estos datos para que los botones "enviar" abran el contacto del servicio.
+   NUTRI_WSP: número con código de país y sin signos. Ej: '5492964123456'. NUTRI_MAIL: correo. */
+var NUTRI_WSP='';
+var NUTRI_MAIL='cecigoncan@gmail.com';
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function R(){return window.RN;}
+function S(){return R().get();}
+function guardar(m,d){R().save(m,d);}
+
+/* ========== ARMÁ TU COMIDA ========== */
+var AR_ALM=[
+ ['verd','🥦 Verduras (½ plato)','#2f8040','#fff','ar-e-verd',[['🥬','Lechuga'],['🍅','Tomate'],['🥕','Zanahoria'],['🥒','Zapallito'],['🥦','Brócoli'],['🫑','Morrón'],['🍆','Berenjena'],['🎃','Zapallo']]],
+ ['cer','🌾 Cereales, legumbres y hortalizas C (¼)','#ebb94d','#3f2c00','ar-e-cer',[['🥔','Papa'],['🍠','Batata'],['🌽','Choclo'],['🍚','Arroz'],['🍝','Fideos'],['🫘','Lentejas'],['🍞','Pan']]],
+ ['carne','🍗 Carnes y huevo (¼)','#c9501f','#fff','ar-e-carne',[['🍗','Pollo'],['🐟','Pescado'],['🥩','Carne magra'],['🥚','Huevo'],['🐑','Cordero']]],
+ ['apar','🍎 Aparte del plato','#7b3fe4','#fff','ar-apar',[['🍎','Fruta'],['🥛','Yogur o leche'],['🫒','Aceite crudo'],['💧','Agua'],['🥤','Gaseosa']]]
+];
+var AR_DES=[
+ ['lac','🥛 Lácteos','#2fa8d8','#06324a','ar-b-lac',[['🥛','Leche'],['🫙','Yogur natural'],['🧀','Queso fresco']]],
+ ['dcer','🌾 Cereales','#ebb94d','#3f2c00','ar-b-dcer',[['🍞','Pan integral'],['🥣','Avena'],['🍪','Galletas de avena'],['🌾','Granola casera'],['🫓','Tostadas integrales']]],
+ ['fru','🍎 Fruta','#d32f2f','#fff','ar-b-fru',[['🍌','Banana'],['🍎','Manzana'],['🍊','Naranja'],['🍓','Frutillas'],['🍐','Pera']]],
+ ['ext','🥑 Para completar','#7cb342','#1d3a05','ar-b-ext',[['🥚','Huevo'],['🥑','Palta'],['🌰','Nueces'],['🍯','Mermelada o dulce']]],
+ ['beb','☕ Para tomar','#1a7f8e','#fff','ar-apar',[['☕','Té o café sin azúcar'],['🧉','Mate sin azúcar'],['💧','Agua'],['🧃','Jugo envasado'],['🥤','Gaseosa']]]
+];
+var arModo='alm',sel=[];
+function AR(){return arModo==='alm'?AR_ALM:AR_DES;}
+function arCuenta(k){var n=0;AR().forEach(function(x){if(x[0]!==k)return;x[5].forEach(function(i){if(sel.indexOf(i[1])>-1)n++;});});return n;}
+function arEmojis(k){var o='';AR().forEach(function(x){if(x[0]!==k)return;x[5].forEach(function(i){if(sel.indexOf(i[1])>-1)o+=i[0];});});return o;}
+function arRender(){
+  var h='';
+  AR().forEach(function(g){
+    h+='<div class="ar-g"><h4>'+esc(g[1])+'</h4><div class="ar-chips">';
+    g[5].forEach(function(i){h+='<button type="button" class="ar-chip" style="--c:'+g[2]+';--t:'+g[3]+'" data-n="'+esc(i[1])+'" aria-pressed="'+(sel.indexOf(i[1])>-1)+'">'+i[0]+' '+esc(i[1])+'</button>';});
+    h+='</div></div>';
+  });
+  $('ar-grupos').innerHTML=h;
+  var alm=arModo==='alm';
+  $('ar-plato').hidden=!alm;$('ar-bandeja').hidden=alm;
+  ['ar-e-verd','ar-e-cer','ar-e-carne','ar-b-lac','ar-b-dcer','ar-b-fru','ar-b-ext'].forEach(function(id){$(id).textContent='·';});
+  $('ar-apar').textContent='';
+  AR().forEach(function(g){var e=arEmojis(g[0]);$(g[4]).textContent=e||(g[4]==='ar-apar'?'':'·');});
+  $((alm?'ar-plato':'ar-bandeja')).setAttribute('aria-label','Tu '+(alm?'plato':'desayuno')+' armado: '+(sel.length?sel.join(', '):'vacío'));
+  var r=arEval();$('ar-fb').textContent=r.msg;
+  var bt='';
+  if(r.ok){(alm?[['almuerzo','almuerzo'],['cena','cena']]:[['desayuno','desayuno'],['merienda','merienda']]).forEach(function(k){bt+='<button type="button" class="btn verde chico" data-k="'+k[0]+'">✓ Anotar como '+k[1]+' de hoy</button>';});}
+  $('ar-anotar').innerHTML=bt;
+}
+function arEval(){
+  var ga=sel.indexOf('Gaseosa')>-1,m=[];
+  if(arModo==='alm'){
+    var v=arCuenta('verd'),c=arCuenta('cer'),p=arCuenta('carne');
+    if(!v&&!c&&!p)return {ok:false,msg:ga?'Tocá alimentos para armar tu plato. Para tomar, el agua es la mejor opción.':'Tocá alimentos para armar tu plato.'};
+    if(v<2)m.push(v?'Sumá una o dos verduras más: la mitad del plato son verduras.':'Falta lo más importante: llená la mitad del plato con verduras.');
+    if(!c)m.push('Falta un cereal, legumbre o papa para completar un cuarto del plato.');
+    else if(c>2)m.push('Hay bastante cereal o papa: dejale solo un cuarto del plato.');
+    if(!p)m.push('Falta una proteína: carne, pescado o huevo.');
+    else if(p>2)m.push('Con una porción de carne o huevo en un cuarto del plato alcanza.');
+    if(ga)m.push('Para tomar, mejor agua que gaseosa.');
+    if(!m.length)return {ok:true,msg:'¡Plato equilibrado! ½ de verduras, ¼ de cereales o legumbres y ¼ de proteínas. 👏'};
+    return {ok:false,msg:m.join(' ')};
+  }
+  var l=arCuenta('lac'),c2=arCuenta('dcer'),f=arCuenta('fru');
+  var dulce=sel.indexOf('Gaseosa')>-1||sel.indexOf('Jugo envasado')>-1;
+  if(!sel.length)return {ok:false,msg:'Tocá alimentos para armar tu desayuno o merienda.'};
+  if(!l)m.push('Falta un lácteo: leche, yogur o queso.');
+  if(!c2)m.push('Falta un cereal: pan integral, avena o galletas de avena.');
+  if(!f)m.push('Falta una fruta.');
+  if(dulce)m.push('Para tomar, mejor té, mate o agua sin azúcar: las bebidas azucaradas suman mucha azúcar.');
+  if(l&&c2&&f)return {ok:true,msg:'¡Desayuno completo! Lácteo, cereal y fruta. 👏'+(dulce?' '+m.join(' '):'')};
+  return {ok:false,msg:m.join(' ')};
+}
+$('ar-grupos').addEventListener('click',function(ev){
+  var b=ev.target.closest('.ar-chip');if(!b)return;
+  var n=b.dataset.n,i=sel.indexOf(n);
+  if(i>-1)sel.splice(i,1);else sel.push(n);
+  arRender();
+  var x=document.querySelector('.ar-chip[data-n="'+n+'"]');if(x)x.focus();
+});
+$('ar-modo').addEventListener('change',function(ev){if(ev.target.name!=='armodo')return;arModo=ev.target.value;sel=[];$('ar-estado').textContent='';arRender();});
+$('ar-anotar').addEventListener('click',function(ev){
+  var b=ev.target.closest('button[data-k]');if(!b)return;
+  var s=S(),h=R().hoy();s.entries[h]=s.entries[h]||{};s.entries[h][b.dataset.k]=true;
+  guardar('Anotado ✓');R().refrescar();
+  $('ar-estado').textContent='✓ Anotaste tu '+b.dataset.k+' de hoy en "Mi registro".';
+});
+$('ar-limpiar').addEventListener('click',function(){sel=[];$('ar-estado').textContent='';arRender();});
+arRender();
+
+/* ========== AZÚCAR ESCONDIDA ========== */
+var AZ=[['Gaseosa de cola, vaso o botellita de 500 ml',53],['Energizante, lata de 250 ml',27],['Jugo en caja, 200 ml',20],['Yogur bebible saborizado, 200 g',20],['Alfajor simple, 1 unidad',15],['Galletitas dulces rellenas, 3 unidades',14],['Mermelada, 1 cucharada sopera',12],['Cereal de desayuno azucarado, 30 g',10],['Barra de cereal, 1 unidad',8],['Yogur natural sin azúcar, 200 g',0]];
+function azRender(){
+  var i=+$('az-sel').value,x=AZ[i],c=Math.round(x[1]/5);
+  var h='';for(var k=0;k<c;k++)h+='🥄';
+  $('az-cuch').textContent=h||'🙂';
+  $('az-txt').textContent=x[1]?('Unos '+x[1]+' g de azúcar: aproximadamente '+c+(c===1?' cucharadita.':' cucharaditas.')):'Sin azúcar agregada: es una buena opción.';
+}
+$('az-sel').innerHTML=AZ.map(function(x,i){return '<option value="'+i+'">'+esc(x[0])+'</option>';}).join('');
+$('az-sel').addEventListener('change',azRender);azRender();
+
+/* ========== MENÚ SEMANAL ========== */
+var PLATOS=[
+ ['lent','Guiso de lentejas con verduras',['Lentejas','Zanahoria','Cebolla','Zapallo','Morrón','Ajo']],
+ ['merl','Merluza al horno con papa y verduras',['Merluza','Papa','Zapallito','Tomate','Limón','Aceite de oliva']],
+ ['tort','Tortilla de verduras con ensalada',['Huevos','Acelga','Cebolla','Lechuga','Tomate']],
+ ['poll','Pollo al horno con zapallo',['Pollo','Zapallo','Cebolla','Aceite de oliva']],
+ ['legu','Ensalada tibia de garbanzos',['Garbanzos en lata','Tomate','Pepino','Cebolla','Limón','Aceite de oliva']],
+ ['mejil','Mejillones al limón con ensalada',['Mejillones','Limón','Ajo','Perejil','Lechuga','Tomate']],
+ ['sopa','Sopa crema de zapallo con huevo',['Zapallo','Cebolla','Huevos']],
+ ['hamb','Hamburguesas de lentejas con ensalada',['Lentejas en lata','Avena','Huevos','Lechuga','Tomate']],
+ ['cord','Cordero al horno con verduras',['Cordero','Papa','Zanahoria','Cebolla','Orégano']],
+ ['arroz','Arroz integral con pollo y verduras',['Arroz integral','Pollo','Zanahoria','Zapallito','Morrón']],
+ ['tarta','Tarta de acelga y ricota',['Acelga','Ricota','Huevos','Cebolla']],
+ ['fide','Fideos integrales con atún y salsa de tomate',['Fideos integrales','Tomate triturado','Atún al natural','Ajo']]
+];
+var DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+function platoPor(id){for(var i=0;i<PLATOS.length;i++)if(PLATOS[i][0]===id)return PLATOS[i];return null;}
+function menu(){var s=S();if(!s.menu||typeof s.menu!=='object')s.menu={};return s.menu;}
+function mnRender(){
+  var m=menu(),h='';
+  DIAS.forEach(function(d,i){
+    h+='<div class="mn-dia"><strong>'+d+'</strong>';
+    ['a','c'].forEach(function(k){
+      var id='mn-'+i+k;
+      h+='<label for="'+id+'">'+(k==='a'?'Almuerzo':'Cena')+'</label><select id="'+id+'" data-d="'+i+'" data-k="'+k+'"><option value="">— Elegir —</option>';
+      PLATOS.forEach(function(p){h+='<option value="'+p[0]+'"'+((m[i]&&m[i][k]===p[0])?' selected':'')+'>'+esc(p[1])+'</option>';});
+      h+='</select>';
+    });
+    h+='</div>';
+  });
+  $('mn-dias').innerHTML=h;
+}
+$('mn-dias').addEventListener('change',function(ev){
+  var t=ev.target;if(t.dataset.d===undefined)return;
+  var m=menu();m[t.dataset.d]=m[t.dataset.d]||{};m[t.dataset.d][t.dataset.k]=t.value;
+  guardar('Menú guardado ✓','mn-estado');
+});
+function mnMsg(t){var e=$('mn-estado');e.textContent=t;}
+$('mn-agregar').addEventListener('click',function(){
+  var m=menu(),ing=[];
+  Object.keys(m).forEach(function(d){['a','c'].forEach(function(k){var p=platoPor(m[d]&&m[d][k]);if(p)p[2].forEach(function(n){if(ing.indexOf(n)<0)ing.push(n);});});});
+  if(!ing.length){mnMsg('Primero elegí al menos una comida.');return;}
+  var C=window.RNC,c=C.datos(),nuevos=0;
+  ing.forEach(function(n){var g=C.grupoDe(n);if(C.buscar(n,g)<0){c.items.push({n:n,g:g,ok:false});nuevos++;}});
+  guardar('Lista guardada ✓','mn-estado');C.render();
+  mnMsg('Listo: se sumaron '+nuevos+' ingredientes a tu lista de compras ('+(ing.length-nuevos)+' ya estaban). Mirala en la sección Compras.');
+});
+$('mn-borrar').addEventListener('click',function(){
+  if(!confirm('¿Borrar el menú de la semana?'))return;
+  S().menu={};guardar('Menú borrado','mn-estado');mnRender();
+});
+mnRender();
+
+/* ========== PLAN B CLIMA ========== */
+var CLIMA={
+ lindo:'<strong>☀️ ¡Día lindo para salir!</strong><p style="margin:6px 0 0">Aprovechalo: caminá 30 minutos, andá en bici o jugá al aire libre con la familia. Si no llegás a hacerlo todo junto, dividilo en tres caminatas de 10 minutos.</p>',
+ viento:'<strong>🌬️ Mucho viento</strong><p style="margin:6px 0 0">Abrigate en capas y buscá calles resguardadas. Un truco: empezá caminando contra el viento y volvé con el viento a favor, así el regreso es más fácil. Si es demasiado, hacé la rutina de 10 minutos en casa: igual cuenta.</p>',
+ lluvia:'<strong>🌧️ Lluvia o nieve</strong><p style="margin:6px 0 0">Quedate adentro, pero en movimiento: rutina de 10 minutos, subir y bajar escaleras, bailar con tu música favorita o caminar en un lugar cubierto. Diez minutos ya suman.</p>',
+ frio:'<strong>🥶 Mucho frío</strong><p style="margin:6px 0 0">Entrá en calor 5 minutos adentro antes de salir y abrigate en capas con gorro y guantes. Si salir cuesta, la rutina de 10 minutos en casa es tu plan B. Después, un té o caldo caliente sin azúcar.</p>'
+};
+$('cl-opc').addEventListener('change',function(ev){
+  var t=ev.target;if(t.name!=='clima')return;
+  $('cl-sug').innerHTML=CLIMA[t.value]||'';
+});
+var RUT=[['Marcha en el lugar',1],['Sentadillas con silla',1],['Flexiones contra la pared',1],['Rodillas al pecho',1],['Puente de glúteos acostado',1],['Remo con dos botellas',1],['Elevaciones laterales de brazos',1],['Estiramientos suaves',3]];
+var rutIdx=0,rutRest=RUT[0][1]*60,rutTotal=600,rutTimer=null,rutFin=false;
+function mm(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
+function rutLista(){
+  var h='';RUT.forEach(function(r,i){h+='<li class="'+(i<rutIdx?'hecho':(i===rutIdx&&rutTimer?'on':''))+'">'+esc(r[0])+' · '+r[1]+' min</li>';});
+  $('cl-lista').innerHTML=h;
+}
+function rutPaso(){
+  var el=$('cl-paso');
+  if(rutFin){el.innerHTML='🎉 ¡Listo! Hiciste tu rutina de 10 minutos.<br><button type="button" class="btn chico verde" id="cl-sumar" style="margin-top:8px">Sumar 10 min a mi actividad de hoy</button>';return;}
+  el.textContent=rutTimer?('Ahora: '+RUT[rutIdx][0]):(rutIdx||rutTotal<600?'En pausa: '+RUT[rutIdx][0]:'Tocá "Empezar" cuando estés listo.');
+}
+function rutTic(){
+  rutRest--;rutTotal--;
+  if(rutRest<=0){
+    rutIdx++;
+    if(rutIdx>=RUT.length){clearInterval(rutTimer);rutTimer=null;rutFin=true;rutTotal=0;$('cl-ini').textContent='▶ Empezar';}
+    else rutRest=RUT[rutIdx][1]*60;
+    rutPaso();rutLista();
+  }
+  $('cl-tiempo').textContent=mm(Math.max(0,rutTotal));
+}
+$('cl-ini').addEventListener('click',function(){
+  if(rutFin)rutReset();
+  if(rutTimer){clearInterval(rutTimer);rutTimer=null;$('cl-ini').textContent='▶ Seguir';}
+  else{rutTimer=setInterval(rutTic,1000);$('cl-ini').textContent='⏸ Pausar';}
+  rutPaso();rutLista();
+});
+function rutReset(){
+  clearInterval(rutTimer);rutTimer=null;rutFin=false;rutIdx=0;rutRest=RUT[0][1]*60;rutTotal=600;
+  $('cl-tiempo').textContent='10:00';$('cl-ini').textContent='▶ Empezar';rutPaso();rutLista();
+}
+$('cl-rei').addEventListener('click',rutReset);
+$('cl-paso').addEventListener('click',function(ev){
+  if(!ev.target.closest('#cl-sumar'))return;
+  var s=S(),h=R().hoy();s.entries[h]=s.entries[h]||{};
+  s.entries[h].actividad=Math.min(600,(+s.entries[h].actividad||0)+10);
+  guardar('Actividad sumada ✓');R().refrescar();
+  $('cl-paso').textContent='✓ Sumaste 10 minutos a tu actividad de hoy.';
+});
+rutLista();
+
+/* ========== META SEMANAL ========== */
+var IDEAS=['Caminar 30 minutos','Tomar 8 vasos de agua','Comer verduras en el almuerzo y la cena','Dormir 7 horas o más','No tomar bebidas azucaradas','Comer sin pantallas y despacio','Hacer la rutina de 10 minutos'];
+function meta(){var s=S();if(!s.meta||typeof s.meta!=='object')s.meta={texto:'',dias:{}};if(!s.meta.dias)s.meta.dias={};return s.meta;}
+function semanaActual(){
+  var d=new Date(),dow=(d.getDay()+6)%7,out=[];
+  for(var i=0;i<7;i++)out.push(R().iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow+i)));
+  return out;
+}
+function racha(){
+  var m=meta(),n=0,d=new Date();
+  if(!m.dias[R().iso(d)])d.setDate(d.getDate()-1);
+  while(m.dias[R().iso(d)]){n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+function metaRender(){
+  var m=meta(),h='<h3>🎯 Mi meta de la semana</h3>';
+  if(!m.texto){
+    h+='<p style="margin:0 0 10px">Elegí una sola cosa para cuidar esta semana. Con una meta simple es más fácil sostenerla.</p>';
+    h+='<label class="campo" for="meta-sel">Ideas</label><select id="meta-sel"><option value="">— Elegir una idea —</option>'+IDEAS.map(function(i){return '<option>'+esc(i)+'</option>';}).join('')+'</select>';
+    h+='<label class="campo" for="meta-otra" style="margin-top:10px">O escribí la tuya</label><input type="text" id="meta-otra" maxlength="80" placeholder="Ej: salir a caminar después de cenar">';
+    h+='<div class="acciones"><button type="button" class="btn" id="meta-fijar">Fijar mi meta</button></div>';
+  }else{
+    var sem=semanaActual(),hoy=R().hoy(),c=0,ab=['L','M','M','J','V','S','D'];
+    sem.forEach(function(d){if(m.dias[d])c++;});
+    h+='<p class="meta-txt">'+esc(m.texto)+'</p>';
+    h+='<button type="button" class="btn verde" id="meta-hoy" aria-pressed="'+(!!m.dias[hoy])+'">'+(m.dias[hoy]?'✓ Hoy la cumplí':'Hoy la cumplí')+'</button> ';
+    h+='<div class="dias7" role="img" aria-label="'+c+' de 7 días cumplidos esta semana">'+sem.map(function(d,i){return '<span class="'+(m.dias[d]?'ok':'')+(d===hoy?' hoy':'')+'">'+ab[i]+'</span>';}).join('')+'</div>';
+    var r=racha();
+    h+='<p style="margin:0"><strong>'+c+' de 7</strong> días esta semana'+(r>1?' · <span class="racha">🔥 '+r+' días seguidos</span>':'')+'</p>';
+    h+='<div class="acciones"><button type="button" class="btn sec chico" id="meta-cambiar">Cambiar mi meta</button></div>';
+  }
+  $('meta-semanal').innerHTML=h;
+}
+$('meta-semanal').addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b)return;
+  var m=meta();
+  if(b.id==='meta-fijar'){
+    var t=$('meta-otra').value.trim()||$('meta-sel').value;
+    if(!t){alert('Elegí una idea o escribí tu propia meta.');return;}
+    m.texto=t;m.dias={};guardar('Meta guardada ✓');metaRender();
+  }else if(b.id==='meta-hoy'){
+    var h=R().hoy();if(m.dias[h])delete m.dias[h];else m.dias[h]=true;
+    guardar('Guardado ✓');metaRender();var x=$('meta-hoy');if(x)x.focus();
+  }else if(b.id==='meta-cambiar'){
+    if(!confirm('¿Cambiar tu meta? Se reinicia el conteo de días.'))return;
+    m.texto='';m.dias={};guardar('Guardado ✓');metaRender();
+  }
+});
+metaRender();
+
+/* ========== MI MES ========== */
+var editado=false;
+function datosMes(){
+  var r=R(),s=S(),dias=r.ultimosDias(30),reg=0,suma=0,hamb=[],emo=0;
+  var porH=r.activos().map(function(h){var c=0;dias.forEach(function(d){if(r.cumple(s.entries[d],h.id))c++;});return {label:h.label,c:c};});
+  dias.forEach(function(d){
+    var e=s.entries[d];
+    if(r.tieneRegistro(e)){reg++;suma+=r.pctDia(e).pct;}
+    if(e&&e.hambre)hamb.push(+e.hambre);
+    if(e&&e.emocional)emo++;
+  });
+  var pesos=r.pesosOrdenados().filter(function(p){return p.date>=dias[0]&&p.date<=dias[29];});
+  var todos=r.pesosOrdenados();
+  var m=meta(),metaDias=0;dias.forEach(function(d){if(m.dias[d])metaDias++;});
+  var prH=hamb.length?Math.round(hamb.reduce(function(a,b){return a+b;},0)/hamb.length*10)/10:null;
+  return {dias:dias,reg:reg,prom:reg?Math.round(suma/reg):0,porH:porH,pesos:pesos,todos:todos,meta:m,metaDias:metaDias,hambre:prH,nHambre:hamb.length,emo:emo};
+}
+function mesRender(){
+  var r=R(),D=datosMes();
+  var h='<div class="kpis"><div class="kpi"><b>'+D.reg+' de 30</b><span>días registrados</span></div><div class="kpi"><b>'+D.prom+'%</b><span>cumplimiento promedio</span></div>';
+  if(D.meta.texto)h+='<div class="kpi"><b>'+D.metaDias+'</b><span>días con mi meta cumplida</span></div>';
+  if(D.hambre!==null)h+='<div class="kpi"><b>'+String(D.hambre).replace('.',',')+' / 5</b><span>hambre promedio</span></div>';
+  h+='</div>';
+  if(!D.reg)h+='<p class="vacio">Todavía no hay registros en los últimos 30 días. Registrá tu día y acá vas a ver tu mes.</p>';
+  h+='<h3>Días cumplidos por hábito</h3>';
+  D.porH.forEach(function(x){h+='<div class="barra-h mes-barra"><span>'+esc(x.label)+'</span><div class="progreso" role="img" aria-label="'+x.c+' de 30 días"><div style="width:'+(x.c/30*100)+'%"></div></div><strong>'+x.c+'/30</strong></div>';});
+  h+='<h3 style="margin-top:22px">Mi curva de peso</h3>'+r.graficoPeso();
+  h+='<div class="kpis">'+r.kpisPeso()+'</div>';
+  var ult=D.todos.filter(function(p){return p.cint;});
+  if(ult.length){var a=ult[0],z=ult[ult.length-1];h+='<p><strong>Cintura:</strong> '+a.cint+' cm → '+z.cint+' cm ('+(z.cint-a.cint>0?'+':'')+Math.round((z.cint-a.cint)*10)/10+' cm)</p>';}
+  if(D.meta.texto)h+='<p><strong>Mi meta:</strong> '+r.esc(D.meta.texto)+'</p>';
+  if(D.emo)h+='<p><strong>Días que comí sin hambre:</strong> '+D.emo+' de 30</p>';
+  $('mes-contenido').innerHTML=h;
+}
+function textoMes(){
+  var r=R(),s=S(),D=datosMes(),L=[];
+  var nom=(s.nombre||'').trim(),dni=((s.perfil&&s.perfil.dni)||'').trim();
+  L.push('RESUMEN MENSUAL');
+  L.push('Paciente: '+nom+(dni?' - DNI '+dni:''));
+  L.push('Período: '+r.fmt(D.dias[0])+' al '+r.fmt(D.dias[29])+' (últimos 30 días)');
+  L.push('');
+  L.push('Días registrados: '+D.reg+' de 30');
+  L.push('Cumplimiento promedio: '+D.prom+'%');
+  L.push('');L.push('Hábitos (días cumplidos):');
+  D.porH.forEach(function(x){L.push('- '+x.label+': '+x.c+'/30');});
+  var t=D.todos;
+  if(t.length){
+    L.push('');
+    L.push('Peso: inicial '+t[0].kg+' kg, actual '+t[t.length-1].kg+' kg ('+(Math.round((t[t.length-1].kg-t[0].kg)*10)/10>0?'+':'')+Math.round((t[t.length-1].kg-t[0].kg)*10)/10+' kg)'+(+s.goals.peso?'. Objetivo: '+s.goals.peso+' kg':''));
+    if(D.pesos.length)L.push('Controles del mes: '+D.pesos.map(function(p){return r.fmt(p.date)+' '+p.kg+' kg';}).join(' | '));
+    var ct=t.filter(function(p){return p.cint;});
+    if(ct.length)L.push('Cintura: '+ct[0].cint+' cm → '+ct[ct.length-1].cint+' cm');
+  }
+  if(D.meta.texto)L.push('','Meta semanal: '+D.meta.texto+' ('+D.metaDias+(D.metaDias===1?' día cumplido':' días cumplidos')+' en el mes)');
+  if(D.hambre!==null)L.push('Hambre antes de comer (1 a 5): promedio '+String(D.hambre).replace('.',',')+(D.emo?'. Días que comí sin hambre: '+D.emo:''));
+  if($('mes-notas').checked){
+    var ns=D.dias.filter(function(d){return s.entries[d]&&s.entries[d].nota;});
+    if(ns.length){L.push('','Notas:');ns.forEach(function(d){L.push('- '+r.fmt(d)+': '+s.entries[d].nota);});}
+  }
+  L.push('','Enviado desde mi registro nutricional (Hospital Regional Río Grande).');
+  return L.join('\n');
+}
+function mesLinks(){
+  var t=$('mes-texto').value;
+  $('mes-wsp').href='https://wa.me/'+NUTRI_WSP+'?text='+encodeURIComponent(t);
+  $('mes-mail').href='mailto:'+NUTRI_MAIL+'?subject='+encodeURIComponent('Resumen mensual'+(S().nombre?' - '+S().nombre:''))+'&body='+encodeURIComponent(t);
+}
+function mesTexto(){
+  $('mes-texto').value=textoMes();editado=false;mesLinks();
+}
+var tm;function mmsg(t){var e=$('mes-estado');e.textContent=t;clearTimeout(tm);tm=setTimeout(function(){e.textContent='';},3000);}
+function mesTodo(){pfRender();mesRender();mesTexto();}
+document.addEventListener('rn-tab',function(ev){if(ev.detail==='mes')mesTodo();if(ev.detail==='hoy')metaRender();});
+document.addEventListener('rn-cambio',function(){metaRender();mnRender();if(!$('p-mes').hidden)mesTodo();});
+$('mes-notas').addEventListener('change',mesTexto);
+$('mes-texto').addEventListener('input',function(){editado=true;mesLinks();});
+if(!NUTRI_WSP)$('mes-wsp').hidden=true;
+function pedirNombre(ev){
+  if((S().nombre||'').trim())return false;
+  if(ev)ev.preventDefault();
+  mmsg('Primero escribí tu nombre y apellido en la parte de arriba, para que tu nutricionista sepa de quién es.');
+  $('pf-nom').scrollIntoView({block:'center'});$('pf-nom').focus();return true;
+}
+$('mes-wsp').addEventListener('click',function(ev){if(!pedirNombre(ev))mesLinks();});
+$('mes-mail').addEventListener('click',function(ev){if(!pedirNombre(ev))mesLinks();});
+if(navigator.share){
+  $('mes-share').hidden=false;
+  $('mes-share').addEventListener('click',function(){
+    if(pedirNombre())return;
+    navigator.share({title:'Resumen mensual',text:$('mes-texto').value}).catch(function(){});
+  });
+}
+$('mes-copiar').addEventListener('click',function(){
+  if(pedirNombre())return;
+  var t=$('mes-texto').value;
+  function manual(){$('mes-texto').select();try{document.execCommand('copy');mmsg('Resumen copiado ✓');}catch(e){mmsg('Seleccioná el texto y copialo.');}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){mmsg('Resumen copiado ✓');},manual);else manual();
+});
+
+/* ========== PERFIL ========== */
+function inicial(){var n=(S().nombre||'').trim();return n?n.charAt(0).toUpperCase():'🙂';}
+function avatarHTML(chico){var f=S().perfil&&S().perfil.foto;return '<div class="avatar'+(chico?' chico':'')+'" aria-hidden="true">'+(f?'<img alt="" src="'+f+'">':esc(inicial()))+'</div>';}
+function pfRender(){
+  var s=S();if(!s.perfil||typeof s.perfil!=='object')s.perfil={dni:'',foto:''};
+  if(document.activeElement!==$('pf-nom'))$('pf-nom').value=s.nombre||'';
+  if(document.activeElement!==$('pf-dni'))$('pf-dni').value=s.perfil.dni||'';
+  $('pf-av').innerHTML=s.perfil.foto?'<img alt="" src="'+s.perfil.foto+'">':esc(inicial());
+  $('pf-quitar').hidden=!s.perfil.foto;
+  $('mes-quien').innerHTML=avatarHTML(true)+'<div><strong>'+esc(s.nombre||'Sin nombre todavía')+'</strong>'+(s.perfil.dni?'<br><span style="color:#52626f">DNI '+esc(s.perfil.dni)+'</span>':'')+'</div>';
+}
+function pfCambio(){if(!$('p-mes').hidden){$('mes-quien').innerHTML='';pfRender();if(!editado)mesTexto();else mesLinks();}}
+$('pf-nom').addEventListener('input',function(){S().nombre=$('pf-nom').value;guardar('Guardado ✓');pfRender();pfCambio();});
+$('pf-dni').addEventListener('input',function(){var v=$('pf-dni').value.replace(/[^0-9.]/g,'');$('pf-dni').value=v;S().perfil=S().perfil||{};S().perfil.dni=v;guardar('Guardado ✓');pfRender();pfCambio();});
+$('pf-file').addEventListener('change',function(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var L=160,c=document.createElement('canvas');c.width=L;c.height=L;
+      var m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;
+      c.getContext('2d').drawImage(im,sx,sy,m,m,0,0,L,L);
+      S().perfil=S().perfil||{};S().perfil.foto=c.toDataURL('image/jpeg',0.75);
+      guardar('Foto guardada ✓');pfRender();pfCambio();
+    };
+    im.onerror=function(){alert('No se pudo leer la imagen. Probá con otra foto.');};
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);ev.target.value='';
+});
+$('pf-quitar').addEventListener('click',function(){S().perfil.foto='';guardar('Foto quitada');pfRender();pfCambio();});
+document.addEventListener('rn-tab',function(ev){pfRender();});
+document.addEventListener('rn-cambio',pfRender);
+pfRender();
+metaRender();
+})();
+</script>
+
 </body>
 </html>
