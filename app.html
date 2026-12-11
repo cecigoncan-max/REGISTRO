@@ -255,6 +255,14 @@ details.receta summary{font-size:1.05rem}
 .ar-add{display:flex;gap:8px;margin-top:8px;align-items:center}
 .ar-add input{flex:1;min-width:0}
 #ar-extra-box{margin-top:14px}
+/* ---------- Ejercicios ilustrados ---------- */
+.ej-fig{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0}
+.ej-fig figure{margin:0;flex:1;max-width:170px;text-align:center}
+.ej-fig svg{width:100%;height:auto;background:#f6fbfa;border-radius:12px;border:1px solid #cfe3e0;display:block}
+.ej-fig figcaption{font-size:.8rem;color:#52626f;margin-top:2px}
+.ej-fig .fl{font-size:1.4rem;color:#0b7a7a}
+.ej-txt{font-size:.98rem;max-width:460px;margin:10px auto 0;text-align:left}
+.ej-vid{display:inline-block;margin-top:8px;font-weight:700}
 /* ---------- Fotos de recetas ---------- */
 .foto{margin:0 0 14px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#ffe9c7,#d8f0ff);text-align:center}
 .foto img{display:block;width:100%;max-height:340px;object-fit:cover}
@@ -377,10 +385,6 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
 .manos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .mano{background:#fff;border:1px solid var(--borde);border-top:6px solid var(--c);border-radius:var(--radio);padding:16px;text-align:center}
 .mano .g{font-size:2.6rem}
-.mn-grid{display:grid;gap:10px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.mn-dia{background:#fff;border:1px solid var(--borde);border-top:5px solid #14a3a0;border-radius:12px;padding:12px}
-.mn-dia strong{display:block;margin-bottom:6px;color:#064e4e}
-.mn-dia label{font-size:.85rem;font-weight:600;display:block;margin:6px 0 2px}
 .rut{background:#fff;border:2px solid #cfe3e0;border-radius:var(--radio);padding:18px;text-align:center}
 .rut-paso{font-size:1.3rem;font-weight:800;color:#064e4e;min-height:2.6em}
 .rut-t{font-size:3rem;font-weight:800;color:#d0472f;font-variant-numeric:tabular-nums}
@@ -448,7 +452,6 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
       <a href="#herramienta">📋 Mi registro</a>
       <a href="#plato">🍽️ Mi plato</a>
       <a href="#armar">🥗 Armá tu comida</a>
-      <a href="#menu">📅 Agenda de comidas</a>
       <a href="#compras">🛒 Compras</a>
       <a href="#clima">🌬️ Plan B del clima</a>
       <a href="#azucar">🥄 Azúcar escondida</a>
@@ -526,7 +529,6 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
           <p style="margin:0 0 10px;font-size:.95rem;color:#52626f">Escribí con tus palabras lo que comiste, aunque no esté en el menú (por ejemplo: asado con ensalada). Queda guardado como tu registro de comidas del día.</p>
           <div id="g-comi"></div>
           <datalist id="dl-platos"></datalist>
-          <div class="acciones"><button type="button" class="btn sec chico" id="comi-menu">📅 Traer mi agenda de hoy</button></div>
         </fieldset>
         <fieldset>
           <legend>Cómo comí</legend>
@@ -760,21 +762,6 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
   </div>
 </section>
 
-<!-- MENÚ SEMANAL -->
-<section id="menu" class="alt no-print" aria-labelledby="t-menu">
-  <div class="wrap">
-    <h2 id="t-menu">📅 Mi agenda de comidas de la semana</h2>
-    <p>Anotá con tus palabras lo que vas a comer cada día, como en una agenda. No hace falta elegir de una lista: escribí lo que quieras (por ejemplo, asado con ensalada). Al escribir te aparecen algunas ideas, pero son solo sugerencias.</p>
-    <p>Si escribís el nombre de alguno de esos platos sugeridos, podés pasar sus ingredientes a tu lista de compras con un toque. Lo que anotes acá lo podés traer a tu registro diario desde “Mi día”.</p>
-    <div class="mn-grid" id="mn-dias"></div>
-    <div class="acciones">
-      <button type="button" class="btn verde" id="mn-agregar">🛒 Agregar ingredientes de los platos sugeridos a mi lista de compras</button>
-      <button type="button" class="btn peligro chico" id="mn-borrar">Borrar la agenda</button>
-    </div>
-    <p class="estado" id="mn-estado" role="status" aria-live="polite"></p>
-  </div>
-</section>
-
 <!-- PLAN B CLIMA -->
 <section id="clima" class="no-print" aria-labelledby="t-clima">
   <div class="wrap">
@@ -794,12 +781,16 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
     <div class="rut">
       <div class="rut-paso" id="cl-paso" aria-live="polite">Tocá "Empezar" cuando estés listo.</div>
       <div class="rut-t" id="cl-tiempo" aria-hidden="true">10:00</div>
+      <div id="cl-fig"></div>
       <div class="acciones">
         <button type="button" class="btn verde" id="cl-ini">▶ Empezar</button>
         <button type="button" class="btn sec chico" id="cl-rei">Reiniciar</button>
       </div>
       <ol id="cl-lista"></ol>
     </div>
+    <h3 style="margin-top:24px">🎬 Cómo se hace cada ejercicio</h3>
+    <p>Mirá los dibujos (1 es la posición de inicio y 2 la del movimiento) y, si querés, buscá un video para verlo en acción.</p>
+    <div id="cl-guia"></div>
 
     <h3 style="margin-top:32px">💧 Hidratación y 😴 sueño en la isla</h3>
     <div class="grid g2">
@@ -873,7 +864,7 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
     <div class="card" style="background:#fff"><div id="et-juego"></div></div>
 
     <h3 style="margin-top:36px">📖 Guía completa para leer una etiqueta</h3>
-    <p>Material elaborado por la Lic. M. Cecilia González Candussi, Servicio de Nutrición del Hospital Regional Río Grande.</p>
+    <p>Material elaborado por el Servicio de Nutrición del Hospital Regional Río Grande.</p>
     <details class="receta">
       <summary>🔎 Qué datos trae una etiqueta</summary>
       <div style="padding:0 20px 16px">
@@ -963,8 +954,8 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
     <div class="card">
       <form id="form-imc" onsubmit="return false">
         <div class="fila dos">
-          <div><label class="campo" for="imc-peso">Peso (kg)</label><input type="number" id="imc-peso" step="0.1" min="20" max="400" inputmode="decimal" placeholder="Ej: 72.5"></div>
-          <div><label class="campo" for="imc-talla">Altura (cm)</label><input type="number" id="imc-talla" step="1" min="100" max="230" inputmode="numeric" placeholder="Ej: 165"></div>
+          <div><label class="campo" for="imc-peso">Peso (kg)</label><input type="text" id="imc-peso" inputmode="decimal" autocomplete="off" placeholder="Ej: 72,5"></div>
+          <div><label class="campo" for="imc-talla">Altura (cm)</label><input type="text" id="imc-talla" inputmode="decimal" autocomplete="off" placeholder="Ej: 165 o 1,65"></div>
         </div>
         <div class="acciones">
           <button class="btn" type="submit">Calcular</button>
@@ -1733,11 +1724,13 @@ j2ini();
 /* ---------- Calculadora de IMC ---------- */
 function fmt1(n){return n.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1});}
 $('form-imc').addEventListener('submit',function(){
-  var kg=parseFloat(String($('imc-peso').value).replace(',','.'));
-  var cm=parseFloat(String($('imc-talla').value).replace(',','.'));
+  var kg=parseFloat(String($('imc-peso').value).trim().replace(/\s/g,'').replace(',','.'));
+  var cm=parseFloat(String($('imc-talla').value).trim().replace(/\s/g,'').replace(',','.'));
+  if(kg>=20000&&kg<=400000)kg=kg/1000;
+  if(cm>=1&&cm<3)cm=cm*100;
   var res=$('imc-res');
   if(!(kg>=20&&kg<=400)||!(cm>=100&&cm<=230)){
-    res.innerHTML='<p class="msg">Revisá los datos: el peso debe estar entre 20 y 400 kg y la altura entre 100 y 230 cm.</p>';
+    res.innerHTML='<p class="msg">Revisá los datos: el peso debe estar entre 20 y 400 kg (podés usar coma, por ejemplo 72,5) y la altura entre 100 y 230 cm (por ejemplo 165 o 1,65).</p>';
     return;
   }
   var m=cm/100,imc=kg/(m*m),cat;
@@ -1760,7 +1753,7 @@ $('imc-ultimo').addEventListener('click',function(){
       kg=w[w.length-1].kg;
     }
   }catch(e){}
-  if(kg){$('imc-peso').value=kg;$('imc-res').innerHTML='';}
+  if(kg){$('imc-peso').value=String(kg).replace('.',',');$('imc-res').innerHTML='';}
   else $('imc-res').innerHTML='<p class="msg">Todavía no cargaste ningún peso en "Peso y objetivos". Podés escribirlo acá a mano.</p>';
 });
 })();
@@ -2161,7 +2154,7 @@ function azRender(){
 $('az-sel').innerHTML=AZ.map(function(x,i){return '<option value="'+i+'">'+esc(x[0])+'</option>';}).join('');
 $('az-sel').addEventListener('change',azRender);azRender();
 
-/* ========== MENÚ SEMANAL (agenda) ========== */
+/* ========== SUGERENCIAS DE PLATOS (para escribir comidas) ========== */
 var PLATOS=[
  ['lent','Guiso de lentejas con verduras',['Lentejas','Zanahoria','Cebolla','Zapallo','Morrón','Ajo']],
  ['merl','Merluza al horno con papa y verduras',['Merluza','Papa','Zapallito','Tomate','Limón','Aceite de oliva']],
@@ -2176,61 +2169,7 @@ var PLATOS=[
  ['tarta','Tarta de acelga y ricota',['Acelga','Ricota','Huevos','Cebolla']],
  ['fide','Fideos integrales con atún y salsa de tomate',['Fideos integrales','Tomate triturado','Atún al natural','Ajo']]
 ];
-var DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-var MCOM=[['d','Desayuno','cd'],['a','Almuerzo','ca'],['m','Merienda','cm'],['c','Cena','cc']];
-function platoPor(id){for(var i=0;i<PLATOS.length;i++)if(PLATOS[i][0]===id)return PLATOS[i];return null;}
-function platoNombre(t){var q=String(t||'').trim().toLowerCase();for(var i=0;i<PLATOS.length;i++)if(PLATOS[i][1].toLowerCase()===q)return PLATOS[i];return null;}
-function menu(){var s=S();if(!s.menu||typeof s.menu!=='object')s.menu={};return s.menu;}
-function mnTexto(dm,k){
-  if(!dm)return '';
-  if(dm[k+'t'])return dm[k+'t'];
-  var v=dm[k]||'';var p=platoPor(v);return p?p[1]:v;
-}
-function mnRender(){
-  var m=menu(),h='';
-  DIAS.forEach(function(d,i){
-    h+='<div class="mn-dia"><strong>'+d+'</strong>';
-    MCOM.forEach(function(c){
-      var id='mn-'+i+c[0];
-      h+='<label for="'+id+'">'+c[1]+'</label><input type="text" id="'+id+'" data-d="'+i+'" data-k="'+c[0]+'" list="dl-platos" maxlength="120" autocomplete="off" placeholder="Ej.: asado con ensalada" value="'+esc(mnTexto(m[i],c[0]))+'">';
-    });
-    h+='</div>';
-  });
-  $('mn-dias').innerHTML=h;
-}
-$('mn-dias').addEventListener('input',function(ev){
-  var t=ev.target;if(t.dataset.d===undefined)return;
-  var m=menu();m[t.dataset.d]=m[t.dataset.d]||{};m[t.dataset.d][t.dataset.k]=t.value;delete m[t.dataset.d][t.dataset.k+'t'];
-  guardar('Agenda guardada ✓','mn-estado');
-});
 $('dl-platos').innerHTML=PLATOS.map(function(p){return '<option value="'+esc(p[1])+'">';}).join('');
-function mnMsg(t){var e=$('mn-estado');e.textContent=t;}
-$('mn-agregar').addEventListener('click',function(){
-  var m=menu(),ing=[],hay=0,reco=0;
-  Object.keys(m).forEach(function(d){MCOM.forEach(function(c){
-    var t=mnTexto(m[d],c[0]).trim();if(!t)return;hay++;
-    var p=platoNombre(t);if(p){reco++;p[2].forEach(function(n){if(ing.indexOf(n)<0)ing.push(n);});}
-  });});
-  if(!hay){mnMsg('Primero anotá al menos una comida.');return;}
-  if(!ing.length){mnMsg('Las comidas que escribiste a mano no suman ingredientes solas. Podés agregar lo que necesitás directamente en tu lista de compras, o elegir un plato de las sugerencias que aparecen al escribir.');return;}
-  var C=window.RNC,c=C.datos(),nuevos=0;
-  ing.forEach(function(n){var g=C.grupoDe(n);if(C.buscar(n,g)<0){c.items.push({n:n,g:g,ok:false});nuevos++;}});
-  guardar('Lista guardada ✓','mn-estado');C.render();
-  mnMsg('Listo: se sumaron '+nuevos+' ingredientes a tu lista de compras ('+(ing.length-nuevos)+' ya estaban), de '+reco+(reco===1?' plato reconocido':' platos reconocidos')+'. Mirala en la sección Compras.');
-});
-$('mn-borrar').addEventListener('click',function(){
-  if(!confirm('¿Borrar lo que anotaste en la agenda de la semana?'))return;
-  S().menu={};guardar('Agenda borrada','mn-estado');mnRender();
-});
-$('comi-menu').addEventListener('click',function(){
-  var f=$('fecha').value||R().hoy(),m=menu(),r=R(),s=S();
-  var di=(r.parse(f).getDay()+6)%7,dm=m[di]||{};
-  var e=s.entries[f]=s.entries[f]||{},hubo=false;
-  MCOM.forEach(function(c){var t=mnTexto(dm,c[0]).trim();if(t&&!e[c[2]]){e[c[2]]=t;hubo=true;}});
-  if(!hubo){var es=$('estado');if(es){es.textContent='No hay comidas nuevas anotadas en tu agenda para ese día. Anotalas en la sección Agenda de la semana.';setTimeout(function(){es.textContent='';},3500);}return;}
-  guardar('Agenda traída a tu registro ✓');r.refrescar();
-});
-mnRender();
 
 /* ========== PLAN B CLIMA ========== */
 var CLIMA={
@@ -2244,11 +2183,70 @@ $('cl-opc').addEventListener('change',function(ev){
   $('cl-sug').innerHTML=CLIMA[t.value]||'';
 });
 var RUT=[['Marcha en el lugar',1],['Sentadillas con silla',1],['Flexiones contra la pared',1],['Rodillas al pecho',1],['Puente de glúteos acostado',1],['Remo con dos botellas',1],['Elevaciones laterales de brazos',1],['Estiramientos suaves',3]];
+var EJT=[
+ 'Levantá una rodilla y después la otra, como si caminaras sin avanzar. Mové los brazos al ritmo y mantené la espalda derecha.',
+ 'Parate de espaldas a una silla firme, con los pies al ancho de las caderas. Llevá la cola hacia atrás como para sentarte, rozá la silla y volvé a pararte. Los brazos van al frente.',
+ 'Apoyá las manos en la pared a la altura de los hombros y alejá los pies. Doblá los codos acercando el pecho a la pared y empujá para volver. El cuerpo va en una línea recta.',
+ 'De pie, llevá una rodilla hacia el pecho y bajala. Alterná las piernas. Si lo necesitás, apoyate en una pared o en una silla.',
+ 'Acostado boca arriba, con las rodillas dobladas y los pies apoyados. Subí la cola despacio hasta formar una línea desde los hombros hasta las rodillas y bajá lento.',
+ 'Con una botella en cada mano, inclinate hacia adelante con la espalda recta y las rodillas apenas flexionadas. Llevá los codos hacia atrás y bajá despacio.',
+ 'De pie, con una botella en cada mano. Levantá los brazos hacia los costados hasta la altura de los hombros y bajá despacio.',
+ 'Estirá los brazos hacia arriba, inclinate suavemente hacia cada lado y soltá los hombros. Respirá profundo, sin rebotes y sin dolor.'
+];
+var EJF=(function(){
+  var V=function(a){return a;};
+  var N=function(o){return o;};
+  var frente={hd:[60,22],n:[60,34],h:[60,70]};
+  function F(o){var b={hd:[60,22],n:[60,34],h:[60,70],ll:[[60,70],[52,90],[50,110]],rl:[[60,70],[68,90],[70,110]],la:[[60,34],[48,52],[46,68]],ra:[[60,34],[72,52],[74,68]],ex:''};for(var k in o)b[k]=o[k];return b;}
+  var lado=function(o){var b={hd:[62,20],n:[60,34],h:[58,70],ll:[[58,70],[60,90],[60,110],[72,110]],rl:null,la:[[60,34],[70,46],[82,46]],ra:null,ex:''};for(var k in o)b[k]=o[k];return b;};
+  var silla='<path d="M20 56V110M20 88H44M44 88V110" stroke="#9aa9a8" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  var piso=function(y){return '<line x1="4" y1="'+y+'" x2="116" y2="'+y+'" stroke="#cfe3e0" stroke-width="3"/>';};
+  var botella=function(x,y){return '<rect x="'+x+'" y="'+y+'" width="7" height="14" rx="2" fill="#d0472f"/>';};
+  var E=[
+   [F({ll:[[60,70],[48,82],[48,96]],rl:[[60,70],[66,90],[68,110]],la:[[60,34],[46,50],[50,40]],ra:[[60,34],[74,50],[70,60]],ex:piso(110)}),
+    F({rl:[[60,70],[72,82],[72,96]],ll:[[60,70],[54,90],[52,110]],ra:[[60,34],[74,50],[70,40]],la:[[60,34],[46,50],[50,60]],ex:piso(110)})],
+   [lado({ex:silla+piso(110)}),
+    lado({hd:[68,46],n:[60,56],h:[40,84],ll:[[40,84],[66,86],[64,110],[76,110]],la:[[60,56],[74,60],[86,62]],ex:silla+piso(110)})],
+   [lado({hd:[74,32],n:[68,42],h:[50,74],ll:[[50,74],[40,92],[30,110],[38,110]],la:[[68,42],[86,42],[104,42]],ex:'<line x1="106" y1="10" x2="106" y2="112" stroke="#9aa9a8" stroke-width="5"/>'+piso(110)}),
+    lado({hd:[88,38],n:[80,48],h:[56,76],ll:[[56,76],[42,94],[30,110],[38,110]],la:[[80,48],[92,60],[104,46]],ex:'<line x1="106" y1="10" x2="106" y2="112" stroke="#9aa9a8" stroke-width="5"/>'+piso(110)})],
+   [lado({la:[[60,34],[56,52],[54,66]],ex:piso(110)}),
+    lado({ll:[[58,70],[60,90],[60,110],[72,110]],rl:[[58,70],[82,64],[74,88]],la:[[60,34],[72,50],[82,64]],ex:piso(110)})],
+   [lado({hd:[16,94],n:[28,97],h:[62,97],ll:[[62,97],[84,74],[94,100],[102,100]],la:[[28,97],[44,100],[58,100]],ex:piso(104)}),
+    lado({hd:[16,94],n:[28,97],h:[62,74],ll:[[62,74],[84,74],[94,100],[102,100]],la:[[28,97],[44,100],[58,100]],ex:piso(104)})],
+   [lado({hd:[80,38],n:[68,48],h:[40,68],ll:[[40,68],[46,90],[42,110],[54,110]],la:[[68,48],[70,66],[72,84]],ex:botella(68,80)+piso(110)}),
+    lado({hd:[80,38],n:[68,48],h:[40,68],ll:[[40,68],[46,90],[42,110],[54,110]],la:[[68,48],[54,62],[66,68]],ex:botella(62,66)+piso(110)})],
+   [F({ex:botella(41,66)+botella(72,66)+piso(110)}),
+    F({la:[[60,34],[42,36],[24,36]],ra:[[60,34],[78,36],[96,36]],ex:botella(20,30)+botella(93,30)+piso(110)})],
+   [F({la:[[60,34],[50,20],[56,6]],ra:[[60,34],[70,20],[64,6]],ex:piso(110)}),
+   F({hd:[72,24],n:[66,35],h:[60,70],la:[[66,35],[68,20],[80,6]],ra:[[66,35],[78,20],[90,10]],ex:piso(110)})]
+  ];
+  function dib(p){
+    var s='<g stroke="#0b7a7a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">';
+    s+='<line x1="'+p.n[0]+'" y1="'+p.n[1]+'" x2="'+p.h[0]+'" y2="'+p.h[1]+'"/>';
+    ['ll','rl','la','ra'].forEach(function(k){if(p[k])s+='<polyline points="'+p[k].map(function(q){return q.join(',');}).join(' ')+'"/>';});
+    return s+'</g><circle cx="'+p.hd[0]+'" cy="'+p.hd[1]+'" r="9" fill="#0b7a7a"/>';
+  }
+  function svg(p,t){return '<svg viewBox="0 0 120 120" role="img" aria-label="'+esc(t)+'">'+(p.ex||'')+dib(p)+'</svg>';}
+  return function(i){
+    var n=RUT[i][0];
+    return '<div class="ej-fig"><figure>'+svg(E[i][0],n+', posición 1')+'<figcaption>1</figcaption></figure><span class="fl" aria-hidden="true">➜</span><figure>'+svg(E[i][1],n+', posición 2')+'<figcaption>2</figcaption></figure></div>';
+  };
+})();
+function ejVideo(i){return 'https://www.youtube.com/results?search_query='+encodeURIComponent('ejercicio '+RUT[i][0].toLowerCase()+' en casa');}
+function rutGuia(){
+  var h='';
+  RUT.forEach(function(r,i){
+    h+='<details class="receta"><summary>'+esc(r[0])+'</summary><div style="padding:0 20px 16px">'+EJF(i)+'<p class="ej-txt">'+esc(EJT[i])+'</p><a class="ej-vid" href="'+ejVideo(i)+'" target="_blank" rel="noopener noreferrer">▶ Buscar un video de este ejercicio</a></div></details>';
+  });
+  $('cl-guia').innerHTML=h;
+}
 var rutIdx=0,rutRest=RUT[0][1]*60,rutTotal=600,rutTimer=null,rutFin=false;
 function mm(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
 function rutLista(){
   var h='';RUT.forEach(function(r,i){h+='<li class="'+(i<rutIdx?'hecho':(i===rutIdx&&rutTimer?'on':''))+'">'+esc(r[0])+' · '+r[1]+' min</li>';});
   $('cl-lista').innerHTML=h;
+  var fi=Math.min(rutIdx,RUT.length-1);
+  $('cl-fig').innerHTML=EJF(fi)+'<p class="ej-txt"><strong>'+esc(RUT[fi][0])+':</strong> '+esc(EJT[fi])+'</p>';
 }
 function rutPaso(){
   var el=$('cl-paso');
@@ -2283,7 +2281,7 @@ $('cl-paso').addEventListener('click',function(ev){
   guardar('Actividad sumada ✓');R().refrescar();
   $('cl-paso').textContent='✓ Sumaste 10 minutos a tu actividad de hoy.';
 });
-rutLista();
+rutLista();rutGuia();
 
 /* ========== META SEMANAL ========== */
 var IDEAS=['Caminar 30 minutos','Tomar 8 vasos de agua','Comer verduras en el almuerzo y la cena','Dormir 7 horas o más','No tomar bebidas azucaradas','Comer sin pantallas y despacio','Hacer la rutina de 10 minutos'];
