@@ -582,6 +582,11 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
       <h3>Mi mes</h3>
       <p>Un resumen de tus últimos 30 días para mirar tu progreso y compartirlo con tu nutricionista.</p>
       <div id="mes-contenido"></div>
+      <div class="card no-print" style="margin-top:16px;background:#fff">
+        <h4 style="margin:0 0 6px">💾 Copia de seguridad de mis datos</h4>
+        <p style="margin:0 0 10px">Tus datos están solo en este celular. Si vas a cambiar de teléfono o borrar el navegador, guardá antes una copia y después la volvés a cargar.</p>
+        <button type="button" class="btn sec chico" id="ir-datos">Ir a “Mis datos”</button>
+      </div>
       <div class="card mes-envio no-print" style="margin-top:20px">
         <h3>📤 Enviar mi resumen a mi nutricionista</h3>
         <p>Es opcional: vos decidís si lo enviás. Revisá el texto, podés corregirlo o borrar lo que no quieras compartir.</p>
@@ -1145,8 +1150,12 @@ select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--borde);b
       <h4 style="margin:14px 0 4px;font-size:1.15rem;color:#064e4e">Servicio de Nutrición</h4>
       <p style="margin:0 0 10px;color:#52626f">Hospital Regional Río Grande</p>
       <ul class="equipo" style="list-style:none;padding:0;margin:0;text-align:left;max-width:420px;margin-inline:auto">
-        <li style="padding:8px 0;border-top:1px solid var(--borde)"><strong>Lic. Gonzalez Candussi, María Cecilia</strong> · MP 1668</li>
-        <!-- Agregar acá a los demás licenciados: <li style="padding:8px 0;border-top:1px solid var(--borde)"><strong>Lic. Apellido, Nombre</strong> · MP 0000</li> -->
+        <li style="padding:8px 0;border-top:1px solid var(--borde)"><strong>Lic. Gonzalez Candussi, María Cecilia</strong> · MP LN-1668</li>
+        <li style="padding:8px 0;border-top:1px solid var(--borde)"><strong>Lic. Julian, María Laura</strong> · MP LN-2586</li>
+        <li style="padding:8px 0;border-top:1px solid var(--borde)"><strong>Lic. Makin, Sofía</strong> · MP LN-63</li>
+        <li style="padding:8px 0;border-top:1px solid var(--borde)"><strong>Lic. Boattini, Hernán</strong> · MP LN-4444</li>
+        <li style="padding:8px 0;border-top:1px solid var(--borde)"><strong>Lic. Mayorga Cantos, Silvana</strong> · MP LN-2528</li>
+        <!-- Agregar acá a otros licenciados: <li style="padding:8px 0;border-top:1px solid var(--borde)"><strong>Lic. Apellido, Nombre</strong> · MP LN-0000</li> -->
       </ul>
     </div>
   </div>
@@ -1570,6 +1579,11 @@ function renderConsulta(){
 }
 $('nombre').addEventListener('input',function(){S.nombre=$('nombre').value;guardar();renderConsulta();});
 $('btn-imprimir').addEventListener('click',function(){window.print();});
+$('ir-datos').addEventListener('click',function(){
+  mostrarTab('peso');
+  var d=$('btn-export').closest('details');if(d)d.open=true;
+  setTimeout(function(){$('btn-export').scrollIntoView({behavior:'smooth',block:'center'});},50);
+});
 
 /* ---------- DATOS ---------- */
 $('btn-export').addEventListener('click',function(){
@@ -2411,7 +2425,7 @@ function mesTexto(){
 var tm;function mmsg(t){var e=$('mes-estado');e.textContent=t;clearTimeout(tm);tm=setTimeout(function(){e.textContent='';},3000);}
 function mesTodo(){pfRender();mesRender();mesTexto();}
 document.addEventListener('rn-tab',function(ev){if(ev.detail==='mes')mesTodo();if(ev.detail==='hoy')metaRender();});
-document.addEventListener('rn-cambio',function(){metaRender();mnRender();if(!$('p-mes').hidden)mesTodo();});
+document.addEventListener('rn-cambio',function(){metaRender();if(!$('p-mes').hidden)mesTodo();});
 $('mes-notas').addEventListener('change',mesTexto);
 $('mes-comidas').addEventListener('change',mesTexto);
 $('mes-texto').addEventListener('input',function(){editado=true;mesLinks();});
